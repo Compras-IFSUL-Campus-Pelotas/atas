@@ -370,7 +370,25 @@
      Fica num <script type="application/json"> (nunca executado como JS) para que, fora do Apps
      Script (arquivo aberto direto/servidor local), o placeholder não processado não quebre o
      <script> principal — ver lerAtaParam_() mais abaixo. -->
-<script>document.write('<script id="ataParamData" type="application/json">' + JSON.stringify(new URLSearchParams(location.search).get("ata") || "").replace(/</g, "\\u003c") + '<\/script>');</script>
+<script>
+window.google = { script: { run: (function criarRun(ok, falha){
+  return new Proxy({}, { get: function(_, nome){
+    if (nome === 'withSuccessHandler') return function(f){ return criarRun(f, falha); };
+    if (nome === 'withFailureHandler') return function(f){ return criarRun(ok, f); };
+    return function(){
+      fetch("https://script.google.com/macros/s/AKfycbznxkKU5iIJ4rYriEeyDn8TBiaV-pd2VjTc8Fp0dRO3MbZzsygbttGKkw3bvKLlXSfD/exec", { method: 'POST', body: JSON.stringify({ acao: nome, args: [].slice.call(arguments) }) })
+        .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function(res){
+          if (!res.ok) throw new Error(res.erro || 'erro no servidor');
+          // Fora da promessa: erro dentro do handler de sucesso não pode virar "falha" (o original não faz isso).
+          if (ok) setTimeout(function(){ ok(res.valor); });
+        })
+        .catch(function(err){ if (falha) falha({ message: err.message }); });
+    };
+  }});
+})() } };
+</script>
+<script id="ataParamData" type="application/json"><?!= JSON.stringify(ataParam || "") ?></script>
 
 <header>
   <div class="header-in">
@@ -1021,19 +1039,18 @@ function esc(s){
 }
 function $(id){ return document.getElementById(id); }
 
-/** Lê o Nº de ata vindo de ?ata= na URL (Card 32), injetado pelo doGet(e) do Apps Script
- *  (Site_Consulta.js) no <script id="ataParamData" type="application/json"> acima — nunca via
- *  window.location.search (não confiável no iframe sandboxed do Web App). Fora do Apps Script
- *  (arquivo aberto direto ou servidor local de teste), o conteúdo continua sendo o placeholder
- *  literal do scriptlet, que não é JSON válido — o catch trata isso como "sem parâmetro", sem
- *  quebrar a página. */
+/** Lê o Nº de ata vindo de ?ata= na URL (Card 32). No Web App do Apps Script vem injetado pelo
+ *  doGet(e) (Site_Consulta.js) no <script id="ataParamData"> acima, porque location.search não é
+ *  confiável no iframe sandboxed. Na página fora do Google (site-externo/montar.js) o scriptlet
+ *  não roda: o conteúdo é o placeholder literal, JSON inválido, e aí vale o ?ata= da própria URL.
+ *  (No iframe do Web App o ?ata= da URL do iframe não existe, então o fallback não atrapalha.) */
 function lerAtaParam_(){
   try {
     var el = $("ataParamData");
-    if(!el) return "";
-    var v = JSON.parse(el.textContent || '""');
-    return (typeof v === "string") ? v.trim() : "";
-  } catch(e){ return ""; }
+    var v = el ? JSON.parse(el.textContent || '""') : "";
+    if (typeof v === "string" && v.trim()) return v.trim();
+  } catch(e){}
+  try { return (new URLSearchParams(location.search).get("ata") || "").trim(); } catch(e){ return ""; }
 }
 
 /* Textos dos pontos de ajuda que são montados via JS (editor de ata) — reaproveitados do Card 8. */
@@ -1780,7 +1797,7 @@ function entrarPainel(){
   var pin = $("painelPin").value;
   if(!pin){ painelMsg_('Informe o PIN.', false); return; }
   if(!(typeof google !== "undefined" && google.script && google.script.run)){
-    painelMsg_('Nesta versão de teste, a Gestão e o Radar ainda abrem só no site antigo.', false); return;
+    painelMsg_('Disponível apenas no site publicado.', false); return;
   }
   var btn = $("painelEntrar"); btn.disabled = true; btn.textContent = 'Entrando…';
   google.script.run
@@ -1989,7 +2006,7 @@ function radarEntrar(){
   var pin = $("radarPinInput").value;
   if(!pin){ radarGateMsg_('Informe o PIN.', false); return; }
   if(!(typeof google !== "undefined" && google.script && google.script.run)){
-    radarGateMsg_('Nesta versão de teste, a Gestão e o Radar ainda abrem só no site antigo.', false); return;
+    radarGateMsg_('Disponível apenas no site publicado.', false); return;
   }
   var btn = $("radarEntrarBtn"); btn.disabled = true; btn.textContent = 'Entrando…';
   google.script.run.withSuccessHandler(function(res){
@@ -2063,21 +2080,25 @@ function radarCadastrar(){
    ========================================================================= */
 function _arrancar(){ iniciar(); executarBusca(); }
 
-var API_CONSULTA_ = "https://script.google.com/macros/s/AKfycbznxkKU5iIJ4rYriEeyDn8TBiaV-pd2VjTc8Fp0dRO3MbZzsygbttGKkw3bvKLlXSfD/exec?api=consulta";
-fetch(API_CONSULTA_).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function(dados){
+if (typeof google !== "undefined" && google.script && google.script.run) {
+  google.script.run
+    .withSuccessHandler(function(dados){
       ITENS = (dados && dados.itens) ? dados.itens : [];
       if (dados && dados.ultimaAtualizacao) {
         ULTIMA_ATUALIZACAO = new Date(dados.ultimaAtualizacao + "T00:00:00");
       }
       _arrancar();
     })
-    .catch(function(err){
+    .withFailureHandler(function(err){
       document.body.insertAdjacentHTML("afterbegin",
         '<div style="padding:14px;background:#fee2e2;color:#991b1b;font-family:Arial,sans-serif">' +
         'Não foi possível carregar os dados da base. Tente recarregar a página. (' +
         (err && err.message ? esc(err.message) : "erro") + ')</div>');
-    });
+    })
+    .getDadosConsulta();
+} else {
+  _arrancar();
+}
 </script>
 </body>
 </html>
