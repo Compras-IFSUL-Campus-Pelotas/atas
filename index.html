@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consulta de Atas de Registro de Preços — IFSul Câmpus Pelotas</title>
+<style>
+  :root{
+    --verde:#0e561f;
+    --verde-escuro:#00420c;
+    --verde-vivo:#2e8b3d;
+    --verde-claro:#e6f2e9;
+    --vermelho:#cc0000;
+    --fundo:#edeff1;
+    --texto:#1f2937;
+    --linha:#d7dbdf;
+    --cinza:#5b6672;
+    --salmao:#fdeceb;
+    --salmao-borda:#f3c8c4;
+    --vencida:#fbdedb;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--fundo);
+    color:var(--texto);
+    font-family:"Open Sans",Arial,Helvetica,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--verde);text-decoration:underline}
+  a:hover{color:var(--verde-vivo)}
+  button{font-family:inherit;font-size:inherit;cursor:pointer}
+
+  /* ---------- Cabeçalho ---------- */
+  header{
+    background:linear-gradient(90deg,var(--verde-vivo) 0%,var(--verde) 42%,var(--verde-escuro) 100%);
+    color:#fff;
+    box-shadow:0 2px 6px rgba(0,0,0,.18);
+  }
+  .header-in{
+    max-width:1320px;margin:0 auto;padding:14px 20px;
+    display:flex;align-items:center;gap:16px;
+  }
+  .logo{
+    width:54px;height:54px;flex:0 0 54px;border-radius:4px;padding:3px;
+    background:#fff;color:var(--verde-escuro);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:13px;letter-spacing:.5px;
+  }
+  .logo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+  .header-txt h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.2px}
+  .header-txt p{margin:2px 0 0;font-size:12.5px;opacity:.85}
+  .faixa{height:4px;background:var(--verde-vivo)}
+
+  main{max-width:1320px;margin:0 auto;padding:22px 20px 60px}
+
+  /* ---------- Títulos de seção ---------- */
+  .sec-title{
+    margin:0 0 14px;padding-bottom:11px;
+    border-bottom:2px solid var(--verde-vivo);
+    color:var(--verde);font-size:17px;font-weight:700;
+    display:flex;align-items:baseline;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;
+  }
+  .sec-title small{
+    color:var(--cinza);font-weight:400;font-size:12.5px;line-height:1.35;
+    flex:0 1 auto;text-align:right;
+  }
+  @media (max-width:1040px){
+    .sec-title small{flex:1 1 100%;text-align:left}
+  }
+
+  .card{
+    background:#fff;border:1px solid var(--linha);border-radius:5px;
+    padding:18px 18px 20px;margin-bottom:22px;
+  }
+
+  /* ---------- Cartões de resumo ---------- */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:10px}
+  .stat{
+    background:#fff;border:1px solid var(--linha);border-top:4px solid var(--verde);
+    border-radius:5px;padding:16px 18px;text-align:left;
+    display:flex;flex-direction:column;gap:2px;
+    transition:background .12s,border-color .12s,transform .12s;
+  }
+  .stat:hover{background:var(--verde-claro);border-top-color:var(--verde-vivo);transform:translateY(-1px)}
+  .stat.alerta{border-top-color:var(--vermelho)}
+  .stat.alerta .stat-num{color:var(--vermelho)}
+  .stat-num{font-size:30px;font-weight:800;color:var(--verde);line-height:1.1}
+  .stat-lbl{font-size:13.5px;font-weight:600;color:var(--texto)}
+  .stat-atas{font-size:11px;font-weight:600;color:var(--cinza)}
+  .stat-sub{font-size:11.5px;color:var(--cinza)}
+  .atualizacao{font-size:12.5px;color:var(--cinza);margin:0 0 22px}
+  .atualizacao strong{color:var(--texto)}
+
+  /* ---------- Formulário ---------- */
+  .grid-busca{display:grid;grid-template-columns:210px 1fr 240px auto;gap:12px;align-items:end}
+  .campo{display:flex;flex-direction:column;gap:5px;min-width:0}
+  label{font-size:12.5px;font-weight:600;color:var(--cinza)}
+  input[type=text],select,textarea{
+    font-family:inherit;font-size:14.5px;color:var(--texto);
+    padding:9px 10px;border:1px solid #b9c0c7;border-radius:4px;background:#fff;width:100%;
+  }
+  input[type=text]:focus,select:focus,textarea:focus{
+    outline:none;border-color:var(--verde-vivo);box-shadow:0 0 0 3px rgba(46,139,61,.18);
+  }
+  textarea{resize:vertical;min-height:130px;line-height:1.55;font-size:14px}
+  .btn{
+    background:var(--verde);color:#fff;border:1px solid var(--verde-escuro);
+    border-radius:4px;padding:10px 20px;font-weight:700;
+  }
+  .btn:hover{background:var(--verde-vivo)}
+  .btn.sec{background:#fff;color:var(--verde);border-color:#b9c0c7;font-weight:600}
+  .btn.sec:hover{background:var(--verde-claro);border-color:var(--verde-vivo)}
+  .btn.mini{padding:6px 12px;font-size:12.5px}
+  .btn-linha{background:none;border:none;color:var(--verde);font-size:12.5px;font-weight:600;padding:2px 0;text-decoration:underline}
+  .btn-linha:hover{color:var(--verde-vivo)}
+  .toggle-av{
+    background:none;border:none;color:var(--verde);font-weight:600;font-size:13px;
+    padding:0;margin-top:14px;text-decoration:underline;
+  }
+  .avancado{display:none;margin-top:14px;padding-top:16px;border-top:1px dashed var(--linha)}
+  .avancado.aberto{display:block}
+  .grid-av{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .acoes-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+
+  /* ---------- Tabela ---------- */
+  .tabela-wrap{overflow-x:auto;border:1px solid var(--linha);border-radius:4px;background:#fff}
+  #painelTabela{position:relative}
+  #painelTabela .fade-scroll{
+    position:absolute;top:1px;right:1px;bottom:1px;width:28px;pointer-events:none;
+    background:linear-gradient(to right, rgba(20,20,20,0), rgba(20,20,20,.14));
+    opacity:0;transition:opacity .15s;border-radius:0 4px 4px 0;
+  }
+  #painelTabela .fade-scroll.visivel{opacity:1}
+  table{border-collapse:collapse;width:100%;min-width:1080px;font-size:13.5px}
+  thead th{
+    background:var(--verde);color:#fff;text-align:left;font-weight:700;font-size:12.5px;
+    padding:10px 10px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.15);
+  }
+  thead th:last-child{border-right:none}
+  tbody td{padding:9px 10px;border-top:1px solid var(--linha);vertical-align:top}
+  tbody tr.item:hover>td{background:var(--verde-claro)}
+  tr.item.r-45>td{background:var(--salmao)}
+  tr.item.r-45:hover>td{background:#fbe1de}
+  tr.item.r-venc>td{background:var(--vencida)}
+  tr.item.r-venc:hover>td{background:#f8d2ce}
+  .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .desc{min-width:280px;max-width:420px}
+  .desc b{font-weight:600}
+  .nowrap{white-space:nowrap}
+  .cod{font-size:11.5px;color:var(--cinza)}
+
+  /* Coluna "Ata" do painel de Gestão fixa ao rolar a tabela pro lado (2ª coluna, após o
+     checkbox) — sombra e background sólido evitam que o conteúdo por baixo apareça. */
+  #painelTabela th:nth-child(2), #painelTabela td:nth-child(2){
+    position:sticky;left:0;z-index:2;box-shadow:2px 0 4px rgba(0,0,0,.08);
+  }
+  #painelTabela thead th:nth-child(2){ z-index:3; background:var(--verde); }
+  #painelTabela tbody td:nth-child(2){ background:#fff; }
+  #painelTabela tbody tr.item:hover>td:nth-child(2){ background:var(--verde-claro); }
+  #painelTabela tr.item.r-45>td:nth-child(2){ background:var(--salmao); }
+  #painelTabela tr.item.r-45:hover>td:nth-child(2){ background:#fbe1de; }
+  #painelTabela tr.item.r-venc>td:nth-child(2){ background:var(--vencida); }
+  #painelTabela tr.item.r-venc:hover>td:nth-child(2){ background:#f8d2ce; }
+
+  /* Densidade da tabela de Resultados (era "modo compacto" do Card 20; virou o único visual
+     no Card 24 — regras aplicadas direto, sem depender de toggle/classe) */
+  #secResultados .tabela-wrap table{font-size:12px}
+  #secResultados .tabela-wrap thead th{padding:5px 7px}
+  #secResultados .tabela-wrap tbody td{padding:4px 7px}
+
+  /* Larguras reduzidas de PDM/Compra/Saldo Pelotas (Card 23, migrado do modo compacto no Card 24).
+     Ordem das colunas da tabela de Resultados: 1 Nº item, 2 Descrição, 3 PDM, 4 Ata,
+     5 Compra, 6 Vigência, 7 Saldo Pelotas, 8 Valor unitário, 9 Fornecedor, 10 Ações.
+     Compra/Saldo Pelotas já têm white-space:nowrap (classes .nowrap/.num) — max-width
+     aqui só limita o quanto a coluna estica além do conteúdo, nunca corta o número.
+     PDM não tinha nowrap; ganha white-space:normal explícito pra garantir a quebra
+     em vez de esticar a coluna quando o texto não cabe. */
+  #secResultados .tabela-wrap th:nth-child(3),
+  #secResultados .tabela-wrap td:nth-child(3){
+    max-width:110px;white-space:normal
+  }
+  #secResultados .tabela-wrap th:nth-child(5),
+  #secResultados .tabela-wrap td:nth-child(5){
+    max-width:78px
+  }
+  #secResultados .tabela-wrap th:nth-child(7),
+  #secResultados .tabela-wrap td:nth-child(7){
+    max-width:78px
+  }
+
+  /* Card 27: visual sempre compacto no Painel de Gestão de Atas (mesmo padrão do Card 24
+     na Consulta) — padding/font-size reduzidos sempre ativos, sem toggle.
+     Ordem das colunas do Painel: 1 seleção, 2 Ata (sticky), 3 Nº Pregão,
+     4 Descrição/objeto, 5 Vigência, 6 Área, 7 E-mails (alerta), 8 Fornecedor,
+     9 Nº Processo, 10 Alertar, 11 Obs. — diferente da Consulta, conferido em
+     renderPainel antes de escrever os seletores abaixo. */
+  #painelTabela .tabela-wrap table{font-size:12px}
+  #painelTabela .tabela-wrap thead th{padding:5px 7px}
+  #painelTabela .tabela-wrap tbody td{padding:4px 7px}
+
+  /* Colunas mais largas/problemáticas (Descrição/objeto, Fornecedor, Obs.) — max-width só
+     limita o quanto a coluna estica, nunca corta: todas já quebram linha por padrão
+     (sem white-space:nowrap nelas), então o texto sobra pra baixo, não é cortado. */
+  #painelTabela .tabela-wrap th:nth-child(4),
+  #painelTabela .tabela-wrap td:nth-child(4){
+    max-width:260px
+  }
+  #painelTabela .tabela-wrap th:nth-child(8),
+  #painelTabela .tabela-wrap td:nth-child(8){
+    max-width:170px
+  }
+  #painelTabela .tabela-wrap th:nth-child(11),
+  #painelTabela .tabela-wrap td:nth-child(11){
+    max-width:170px
+  }
+
+  .tag{display:inline-block;padding:2px 8px;border-radius:11px;font-size:11px;font-weight:700;white-space:nowrap}
+  .tag-ok{background:var(--verde-claro);color:var(--verde)}
+  .tag-alerta{background:#fde8cf;color:#8a4b00}
+  .tag-hoje{background:#ffe0b3;color:#8a4b00}
+  .tag-venc{background:#f7cdc9;color:var(--vermelho)}
+  .tag-cod{background:var(--verde-claro);color:var(--verde)}
+  .tag-forte{background:#dbeafe;color:#1e40af}
+  .tag-parcial{background:#fde8cf;color:#8a4b00}
+  .tag-nao{background:#eceff1;color:var(--cinza)}
+
+  .acoes-item{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+  tr.det>td{background:#f7f9f7;border-top:none;padding:0}
+  .det-in{padding:14px 16px 16px;border-left:4px solid var(--verde-vivo)}
+  .det-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 22px}
+  .det-item .k{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--cinza);font-weight:700}
+  .det-item .v{font-size:13.5px}
+
+  .contador{font-size:13.5px;color:var(--cinza);margin:0 0 12px}
+  .contador strong{color:var(--verde);font-size:15px}
+  .barra-res{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+
+  /* ---------- Estados ---------- */
+  .estado{padding:46px 20px;text-align:center;color:var(--cinza);font-size:14px}
+  .estado h3{margin:0 0 6px;color:var(--texto);font-size:16px}
+  .spinner{
+    width:34px;height:34px;margin:0 auto 14px;border-radius:50%;
+    border:4px solid var(--verde-claro);border-top-color:var(--verde);
+    animation:girar .8s linear infinite;
+  }
+  @keyframes girar{to{transform:rotate(360deg)}}
+  .erro{border-left:4px solid var(--vermelho);background:#fdf1f0;text-align:left;padding:16px 18px;border-radius:4px}
+  .erro h3{color:var(--vermelho)}
+  .aviso{background:var(--verde-claro);border-left:4px solid var(--verde-vivo);padding:10px 14px;border-radius:4px;font-size:13px;margin-bottom:14px}
+  .radar-detalhe td{background:#fde8cf;color:#8a4b00;font-size:12px;padding:6px 10px;border-top:none} /* mesmas cores de .tag-parcial */
+
+  /* ---------- Modal comparar ---------- */
+  .overlay{
+    display:none;position:fixed;inset:0;background:rgba(15,25,18,.55);
+    z-index:50;padding:24px;overflow:auto;
+  }
+  .overlay.aberto{display:block}
+  .modal{
+    background:#fff;max-width:1000px;margin:20px auto;border-radius:6px;overflow:hidden;
+    box-shadow:0 12px 40px rgba(0,0,0,.3);
+  }
+  .modal-top{
+    background:var(--verde);color:#fff;padding:14px 18px;
+    display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+  }
+  .modal-top h2{margin:0;font-size:16px}
+  .modal-top p{margin:3px 0 0;font-size:12.5px;opacity:.88}
+  .fechar{background:none;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:4px;padding:3px 10px;font-weight:700}
+  .fechar:hover{background:rgba(255,255,255,.15)}
+  .modal-body{padding:16px 18px 20px}
+  .melhor{background:var(--verde-claro)!important;font-weight:700}
+  .legenda{font-size:12px;color:var(--cinza);margin:10px 0 0}
+  .pill{display:inline-block;background:var(--verde-claro);color:var(--verde);border-radius:3px;padding:1px 6px;font-size:11px;font-weight:700;margin-left:6px}
+
+  @media (max-width:980px){
+    .grid-busca{grid-template-columns:1fr 1fr}
+    .grid-av{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:680px){
+    .stats{grid-template-columns:1fr}
+    .grid-busca,.grid-av{grid-template-columns:1fr}
+    .header-txt h1{font-size:16px}
+    .header-in{padding-right:104px}
+    main{padding:16px 12px 50px}
+    .card{padding:14px}
+  }
+
+  /* ===== Abas ===== */
+  .abas{display:flex;gap:6px;margin:0 0 18px;border-bottom:2px solid var(--linha)}
+  .aba{background:none;border:none;padding:10px 18px;font-size:14px;font-weight:600;color:var(--cinza);
+       cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;border-radius:4px 4px 0 0}
+  .aba:hover{color:var(--verde)}
+  .aba.ativa{color:var(--verde);border-bottom-color:var(--verde)}
+
+  /* ===== Controle por área (tabela) ===== */
+  tr.grp>td{background:#eef2f7;font-weight:700;padding:9px 12px;font-size:13px}
+  tr.grp.sem>td{background:var(--salmao);color:#7a2b12}
+  #painelTabela table input[type=checkbox]{width:16px;height:16px;cursor:pointer}
+  .cad-bar{position:sticky;bottom:0;z-index:5;background:#fff;border:1px solid var(--linha);border-radius:6px;
+           padding:14px;box-shadow:0 -3px 12px rgba(0,0,0,.07);margin-top:6px}
+  .cad-grid{display:grid;grid-template-columns:1fr 1fr auto auto;gap:12px;align-items:end}
+  @media (max-width:820px){ .cad-grid{grid-template-columns:1fr 1fr} }
+  .cad-sel{font-weight:700;color:var(--verde);margin:0 0 10px}
+  .cad-msg{margin:10px 0 0;font-size:13px}
+  .cad-msg.erro{color:var(--vencida)} .cad-msg.ok{color:var(--verde);font-weight:600}
+
+  /* ===== Ajuda por hover (Card 25) — substitui o "modo Ajuda" dos Cards 10/11 (botão
+     liga/desliga + trilhos nas bordas) por um tooltip único, mostrado ao passar o mouse
+     ou focar (Tab) em qualquer [data-ajuda]; some ao tirar o mouse/foco. ===== */
+  .ajuda-tooltip{
+    position:fixed;z-index:95;max-width:280px;box-sizing:border-box;
+    background:#fff;color:var(--texto);
+    border:1px solid var(--verde-vivo);border-left:4px solid var(--verde-vivo);border-radius:6px;
+    box-shadow:0 8px 24px rgba(0,0,0,.18);
+    padding:9px 11px;font-size:12.5px;font-weight:400;line-height:1.42;
+    pointer-events:none;
+  }
+  @media (max-width:680px){ .ajuda-tooltip{max-width:calc(100vw - 24px)} }
+
+  /* ===== Guia do sistema (Card 14) — reaproveita .card/.sec-title já existentes; só
+     grid de cartões e FAQ são novos, com as mesmas variáveis de cor do site (--verde,
+     --linha, --cinza, --texto) — nada de paleta nova. ===== */
+  .guia-lede{margin:0;color:var(--cinza);font-size:14px;max-width:74ch}
+  .guia-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+  @media(max-width:980px){ .guia-grid{grid-template-columns:1fr 1fr} }
+  @media(max-width:680px){ .guia-grid{grid-template-columns:1fr} }
+  .guia-card{border:1px solid var(--linha);border-radius:5px;padding:16px 16px 14px;
+    background:#fff;display:flex;flex-direction:column;gap:8px}
+  .guia-card h3{margin:0;font-size:14.5px;color:var(--verde)}
+  .guia-card p{margin:0;font-size:13px;color:var(--texto)}
+  .guia-card .meta{margin-top:auto;padding-top:10px;border-top:1px solid var(--linha);
+    font-size:12px;color:var(--cinza);display:flex;flex-direction:column;gap:4px}
+  .guia-card .meta b{color:var(--texto)}
+  .guia-pin{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;
+    color:#8a4b00;background:#fde8cf;border-radius:6px;padding:2px 7px;width:fit-content}
+  .faq-guia details{border-bottom:1px solid var(--linha);padding:12px 2px}
+  .faq-guia details:last-child{border-bottom:none}
+  .faq-guia summary{cursor:pointer;font-weight:700;color:var(--texto);font-size:14px}
+  .faq-guia .a{margin-top:8px;color:var(--cinza);font-size:13.5px;max-width:70ch}
+  .faq-guia .a b{color:var(--texto)}
+
+  /* ===== Barra de rolagem fixa na base da JANELA (Card 15) — a rolagem nativa do
+     `.tabela-wrap` (overflow-x:auto) só aparece se o usuário rolar a PÁGINA até o fim da
+     tabela; com muitos resultados isso nunca acontece na prática (ver print original).
+     Esta barra fica em position:fixed no rodapé da viewport (não do container da tabela),
+     então continua visível em qualquer altura de rolagem da página, e só é mostrada quando
+     há uma tabela com overflow horizontal de verdade na tela (ver JS `atualizarScrollFixo_`). */
+  .scroll-fixo{
+    position:fixed;left:0;right:0;bottom:0;z-index:90;
+    height:16px;overflow-x:auto;overflow-y:hidden;
+    background:#fff;border-top:1px solid var(--linha);
+    box-shadow:0 -2px 8px rgba(0,0,0,.10);
+  }
+  .scroll-fixo-inner{height:1px}
+  @media (max-width:760px){ .scroll-fixo{height:14px} }
+
+  /* ===== Radar (grid de campos) ===== */
+  .form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .form-grid label{display:block;font-size:12.5px;color:var(--cinza);margin-bottom:4px}
+  .form-grid input{width:100%}
+  @media(max-width:820px){ .form-grid{grid-template-columns:1fr 1fr} }
+  @media(max-width:520px){ .form-grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<!-- Card 32: valor de ?ata= injetado pelo doGet(e) (Site_Consulta.js) via scriptlet do template.
+     Fica num <script type="application/json"> (nunca executado como JS) para que, fora do Apps
+     Script (arquivo aberto direto/servidor local), o placeholder não processado não quebre o
+     <script> principal — ver lerAtaParam_() mais abaixo. -->
+<script>document.write('<script id="ataParamData" type="application/json">' + JSON.stringify(new URLSearchParams(location.search).get("ata") || "").replace(/</g, "\\u003c") + '<\/script>');</script>
+
+<header>
+  <div class="header-in">
+    <div class="logo"><img src="data:image/png;base64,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" alt="IFSul — Instituto Federal Sul-rio-grandense"></div>
+    <div class="header-txt">
+      <h1>Consulta de Atas de Registro de Preços · Câmpus Pelotas</h1>
+      <p>Instituto Federal Sul-rio-grandense — Coordenadoria de Compras e Licitações</p>
+    </div>
+  </div>
+</header>
+<div class="faixa"></div>
+
+<div id="ajudaTooltip" class="ajuda-tooltip" role="tooltip" hidden></div>
+
+<div id="scrollFixo" class="scroll-fixo" hidden><div id="scrollFixoInner" class="scroll-fixo-inner"></div></div>
+
+<main>
+
+  <!-- ===== Cartões de resumo ===== -->
+  <div class="stats">
+    <button class="stat alerta" id="cardVence" type="button" data-ajuda="Conta ITENS (não atas) de todas as atas do câmpus que vencem nos próximos 30 dias — vale a pena verificar se vale renovar. A linha 'espalhados em N atas diferentes' mostra de quantas atas distintas vêm esses itens.">
+      <span class="stat-num" id="numVence">—</span>
+      <span class="stat-lbl">itens vencendo em 30 dias</span>
+      <span class="stat-atas" id="numVenceAtas">espalhados em — atas diferentes</span>
+      <span class="stat-sub">Clique para filtrar →</span>
+    </button>
+    <button class="stat" id="cardAtas" type="button" data-ajuda="Conta ATAS distintas (não itens) que têm pelo menos um item ainda vigente.">
+      <span class="stat-num" id="numAtas">—</span>
+      <span class="stat-lbl">atas ativas</span>
+      <span class="stat-atas">ainda dentro do prazo de vigência</span>
+      <span class="stat-sub">Clique para ver os itens vigentes →</span>
+    </button>
+    <button class="stat" id="cardTotal" type="button" data-ajuda="Conta ITENS (não atas nem processos) de todas as atas do câmpus que ainda estão dentro do prazo de vigência.">
+      <span class="stat-num" id="numTotal">—</span>
+      <span class="stat-lbl">itens vigentes</span>
+      <span class="stat-atas">válidos em todas as atas do câmpus</span>
+    </button>
+  </div>
+  <p class="atualizacao">Última atualização da base: <strong id="ultimaAtualizacao">—</strong></p>
+
+  <!-- ===== Abas ===== -->
+  <div class="abas" role="tablist">
+    <button class="aba ativa" id="abaConsulta" type="button" role="tab" data-ajuda="Busca pública dos itens registrados nas atas do câmpus — qualquer pessoa pode consultar, sem PIN.">Consulta de Atas</button>
+    <button class="aba" id="abaPainel" type="button" role="tab" data-ajuda="Gestão completa das atas: edita área requisitante, contato do fornecedor, alerta de vencimento e observações. Acesso restrito por PIN do setor.">Gestão de Atas 🔒</button>
+    <button class="aba" id="abaRadar" type="button" role="tab" data-ajuda="Acompanha pregões de outros órgãos que o câmpus aderiu como &quot;carona&quot; (radar de adesão via IRP), do convite até virar ata. Acesso restrito pelo mesmo PIN da Gestão.">📡 Gestão de Atas Participante 🔒</button>
+    <button class="aba" id="abaGuia" type="button" role="tab" data-ajuda="Guia rápido explicando os 7 produtos do sistema (telas e e-mails automáticos) e as dúvidas mais comuns. Aberto a qualquer pessoa, sem PIN.">Guia</button>
+  </div>
+
+  <!-- ===== VIEW: Consulta ===== -->
+  <div id="viewConsulta">
+
+  <!-- ===== Busca ===== -->
+  <section class="card">
+    <h2 class="sec-title"><span data-ajuda="Aqui você procura os itens registrados nas atas do câmpus. Pode buscar pelo nome do item, pelo código CATMAT ou pelo número da ata. Nos resultados, &quot;vigência&quot; é o período em que a ata ainda vale — atas vencidas não podem mais ser usadas para novas compras. &quot;Saldo Pelotas&quot; é a quantidade daquele item que o câmpus Pelotas ainda pode comprar dessa ata (o que sobrou depois do que já foi empenhado)." data-ajuda-lado="dir">Buscar itens</span> <small>Consulte por descrição, código CATMAT ou número da ata</small></h2>
+
+    <div class="grid-busca">
+      <div class="campo">
+        <label for="modo" tabindex="0" data-ajuda="Item/termo busca pela descrição; CATMAT busca pelo código; Ata busca pelo número da ata." data-ajuda-lado="dir">Buscar por</label>
+        <select id="modo">
+          <option value="termo">Item / termo</option>
+          <option value="catmat">Código CATMAT</option>
+          <option value="ata">Ata</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="termo">O que você procura</label>
+        <input type="text" id="termo" placeholder="Ex.: papel A4, cadeira giratória, notebook…" autocomplete="off">
+      </div>
+      <div class="campo">
+        <label for="ordem">Ordenar por</label>
+        <select id="ordem">
+          <option value="vencimento">Vencimento (mais próximo)</option>
+          <option value="saldo">Maior saldo Pelotas</option>
+          <option value="preco">Menor preço</option>
+          <option value="descricao">Descrição A-Z</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label>&nbsp;</label>
+        <button class="btn" id="btnBuscar" type="button">Buscar</button>
+      </div>
+    </div>
+
+    <button class="toggle-av" id="toggleAv" type="button">+ Filtros avançados</button>
+    <div class="avancado" id="avancado">
+      <div class="grid-av">
+        <div class="campo">
+          <label for="fVenc">Vencimento</label>
+          <select id="fVenc">
+            <option value="">Todos</option>
+            <option value="30">Vence em até 30 dias</option>
+            <option value="45">Vence em até 45 dias</option>
+            <option value="60">Vence em até 60 dias</option>
+            <option value="90">Vence em até 90 dias</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="fPdm">PDM</label>
+          <select id="fPdm"><option value="">Todos</option></select>
+        </div>
+        <div class="campo">
+          <label for="fForn">Fornecedor</label>
+          <select id="fForn"><option value="">Todos</option></select>
+        </div>
+      </div>
+      <div class="acoes-form">
+        <button class="btn sec mini" id="btnLimpar" type="button">Limpar filtros</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Resultados ===== -->
+  <section class="card" id="secResultados">
+    <h2 class="sec-title">
+      <span tabindex="0" data-ajuda="Cada item encontrado tem os botões &quot;ver detalhes&quot; (mais dados da ata) e &quot;Comparar entre atas&quot; (mostra outras atas vigentes com o mesmo código CATMAT, para escolher a melhor opção).">Resultados</span>
+    </h2>
+
+    <div class="barra-res">
+      <p class="contador" id="contador">Faça uma busca para ver os itens.</p>
+      <div class="acoes-form" style="margin:0">
+        <button class="btn sec mini" id="btnVencidos" type="button">Mostrar vencidos recentes</button>
+        <button class="btn sec mini" id="btnCsv" type="button" data-ajuda="Baixa os resultados da busca atual como um arquivo CSV, para abrir no Excel.">Exportar CSV</button>
+        <button class="btn sec mini" id="btnCopiar" type="button">Copiar</button>
+      </div>
+    </div>
+
+    <div id="areaResultados">
+      <div class="estado">
+        <h3>Nenhuma busca realizada</h3>
+        <p>Digite um termo e clique em <strong>Buscar</strong>, ou use os cartões acima.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Busca em lote ===== -->
+  <section class="card">
+    <h2 class="sec-title">Busca em lote <small>Cole uma lista e verifique de uma vez</small></h2>
+    <div class="aviso">Um item por linha. Pode usar o código CATMAT, a descrição, ou os dois na mesma linha (ex.: <em>150001 papel A4 75g</em>).</div>
+    <div class="campo">
+      <label for="lote">Lista de itens</label>
+      <textarea id="lote" placeholder="150001 papel A4 75 g&#10;cadeira giratória com braços&#10;464102&#10;toner preto para impressora laser&#10;guarda-chuva de tecido"></textarea>
+    </div>
+    <div class="acoes-form">
+      <button class="btn" id="btnLote" type="button">Analisar</button>
+      <button class="btn sec mini" id="btnCsvLote" type="button">Exportar CSV</button>
+      <button class="btn sec mini" id="btnCopiarLote" type="button">Copiar</button>
+      <button class="btn sec mini" id="btnLimparLote" type="button">Limpar</button>
+    </div>
+    <div id="areaLote" style="margin-top:16px"></div>
+  </section>
+
+  </div><!-- /viewConsulta -->
+
+  <!-- ===== VIEW: Gestão (PIN) — dados completos + cadastro de área em lote ===== -->
+  <div id="viewPainel" hidden>
+    <section class="card" id="painelGate">
+      <h2 class="sec-title">Gestão <small>Dados completos das atas + cadastro da área requisitante. Acesso restrito.</small></h2>
+      <div class="campo" style="max-width:320px">
+        <label for="painelPin">PIN de acesso</label>
+        <input type="password" id="painelPin" placeholder="PIN do setor" autocomplete="off">
+      </div>
+      <div class="acoes-form"><button class="btn" id="painelEntrar" type="button">Entrar</button></div>
+      <p class="cad-msg" id="painelMsg" hidden></p>
+    </section>
+
+    <section class="card" id="painelConteudo" hidden>
+      <h2 class="sec-title">Gestão de atas <small id="painelResumo"></small></h2>
+      <p class="legenda">Marque várias atas (caixinha à esquerda) pra aplicar a <b>mesma área</b>
+        de uma vez, ou clique em <b tabindex="0" data-ajuda="Abre uma janela para editar a área responsável, o contato do fornecedor, se deve alertar sobre o vencimento e as observações dessa ata específica.">✏️ Editar área/contato</b> numa ata específica pra editar em
+        detalhe (contato do fornecedor, alerta, observações).</p>
+      <div class="acoes-form" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <input type="text" id="painelBusca" placeholder="Filtrar por ata, objeto, área, fornecedor, CNPJ…"
+               autocomplete="off" style="max-width:420px;flex:1 1 260px">
+        <div style="display:flex;gap:12px;align-items:center">
+          <label style="font-size:12.5px;color:var(--cinza);display:flex;align-items:center;gap:6px;cursor:pointer">
+            <input type="checkbox" id="painelSoSemArea"> só sem área</label>
+          <button class="btn sec mini" id="painelCsv" type="button">Exportar CSV</button>
+        </div>
+      </div>
+      <div id="painelTabela" style="margin-top:14px"></div>
+
+      <!-- Cadastro de área em lote (aparece ao marcar atas) -->
+      <div class="cad-bar" id="cadBar" hidden>
+        <p class="cad-sel" id="cadSel">0 atas selecionadas</p>
+        <div class="cad-grid">
+          <div class="campo">
+            <label for="cadArea">Aplicar área requisitante</label>
+            <select id="cadArea"></select>
+          </div>
+          <div class="campo">
+            <label>&nbsp;</label>
+            <button class="btn" id="cadSalvar" type="button">Salvar cadastro</button>
+          </div>
+        </div>
+        <div id="cadNovaWrap" hidden style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+          <div class="campo">
+            <label for="cadNovaNome">Nome da nova área</label>
+            <input type="text" id="cadNovaNome" placeholder="Ex.: Laboratório de Química" autocomplete="off">
+          </div>
+          <div class="campo">
+            <label for="cadNovaEmail">E-mail(s) da nova área <small>(separe por vírgula)</small></label>
+            <input type="text" id="cadNovaEmail" placeholder="setor@ifsul.edu.br" autocomplete="off">
+          </div>
+        </div>
+        <p class="cad-msg" id="cadMsg" hidden></p>
+      </div>
+    </section>
+  </div><!-- /viewPainel -->
+
+  <!-- ===== VIEW: Radar de pregões aderidos (PIN) ===== -->
+  <div id="viewRadar" hidden>
+    <section class="card" id="radarGate">
+      <h2 class="sec-title">📡 Radar de pregões aderidos <small>Acesso restrito.</small></h2>
+      <div class="campo" style="max-width:320px">
+        <label for="radarPinInput">PIN de acesso</label>
+        <input type="password" id="radarPinInput" placeholder="PIN do setor" autocomplete="off">
+      </div>
+      <div class="acoes-form"><button class="btn" id="radarEntrarBtn" type="button">Entrar</button></div>
+      <p class="cad-msg" id="radarGateMsg" hidden></p>
+    </section>
+
+    <div id="radarConteudo" hidden>
+      <section class="card">
+        <h2 class="sec-title"><span tabindex="0" data-ajuda="Esta tela serve para acompanhar pregões de outros órgãos que o câmpus aderiu (entrou como &quot;carona&quot;), desde o convite até a ata ser assinada. Cadastre aqui os pregões que a área pretende participar, para não perder o prazo de adesão.">📡 Radar de pregões aderidos</span>
+          <small>Acompanha os pregões que aderimos no IRP, do convite até virar ata.</small></h2>
+
+            <div class="form-grid" style="margin-top:10px">
+          <div><label for="radUasg" tabindex="0" data-ajuda="Código (UASG) do órgão que está conduzindo o pregão que o câmpus vai aderir como carona.">UASG gerenciadora</label>
+            <input type="text" id="radUasg" placeholder="ex.: 158126"></div>
+          <div><label for="radCompra" tabindex="0" data-ajuda="Número do pregão/compra no órgão gerenciador, no formato nº/ano.">Nº compra/pregão</label>
+            <input type="text" id="radCompra" placeholder="ex.: 90005/2026"></div>
+          <div><label for="radAno" tabindex="0" data-ajuda="Ano de referência do pregão.">Ano</label>
+            <input type="text" id="radAno" placeholder="ex.: 2026"></div>
+          <div><label for="radArea" tabindex="0" data-ajuda="Setor do câmpus que pediu para participar (aderir) deste pregão.">Área requisitante</label>
+            <input type="text" id="radArea" placeholder="área que aderiu"></div>
+          <div><label for="radEmails" tabindex="0" data-ajuda="Só fica registrado aqui — os avisos sobre este pregão vão para a Diretoria, não para este e-mail.">E-mail(s) da área <small>(só cadastro)</small></label>
+            <input type="text" id="radEmails" placeholder="só registro — avisos vão à Diretoria"></div>
+          <div><label for="radOrgao" tabindex="0" data-ajuda="Nome do órgão gerenciador do pregão (opcional, só para facilitar a identificação).">Órgão (nome)</label>
+            <input type="text" id="radOrgao" placeholder="opcional"></div>
+        </div>
+        <div class="acoes-form">
+          <button class="btn" id="radCadastrar" type="button">Cadastrar pregão</button>
+          <button class="btn sec mini" id="radRecarregar" type="button">Recarregar</button>
+        </div>
+        <p class="cad-msg" id="radMsg" hidden></p>
+
+        <div id="radTabela" style="margin-top:14px"></div>
+      </section>
+    </div>
+  </div><!-- /viewRadar -->
+
+  <!-- ===== VIEW: Guia do sistema (Card 14) — pública, sem PIN, igual à Consulta ===== -->
+  <div id="viewGuia" hidden>
+
+    <section class="card">
+      <h2 class="sec-title">O que o sistema de Atas faz, em 7 produtos</h2>
+      <p class="guia-lede">Todo o controle das Atas de Registro de Preços do campus, do dado oficial do
+      governo até o e-mail que avisa a área antes do vencimento. Um resumo pra qualquer pessoa entender
+      em cinco minutos, sem mexer em planilha nem em código.</p>
+    </section>
+
+    <section class="card">
+      <h2 class="sec-title">No site <small>Três telas, todas no mesmo endereço — o que muda é o que cada uma mostra e se pede PIN ou não</small></h2>
+      <div class="guia-grid">
+
+        <div class="guia-card">
+          <h3>🔎 Consulta de Atas</h3>
+          <p>Busca pública das atas vigentes do campus e dos itens que dá pra comprar por elas —
+          vigência já corrigida junto ao PNCP.</p>
+          <div class="meta">
+            <span>Quem usa: <b>qualquer servidor</b> antes de abrir um processo de compra</span>
+            <span>Acesso: <b>aberto, sem login</b></span>
+          </div>
+        </div>
+
+        <div class="guia-card">
+          <h3>📋 Gestão de Atas</h3>
+          <p>Painel de trabalho: define a área responsável por cada ata, o contato do fornecedor, se
+          deve gerar alerta e observações internas.</p>
+          <div class="meta">
+            <span>Quem usa: <b>pl-dead / Coordenadoria de Compras</b></span>
+            <span class="guia-pin">🔒 PIN — solicite à Coordenadoria de Compras</span>
+          </div>
+        </div>
+
+        <div class="guia-card">
+          <h3>📡 Atas Participantes (Radar)</h3>
+          <p>Acompanha pregões em que o campus participou mas não venceu — histórico útil se for
+          preciso remanejar ou justificar depois.</p>
+          <div class="meta">
+            <span>Quem usa: <b>pl-dead / Coordenadoria de Compras</b></span>
+            <span class="guia-pin">🔒 PIN — solicite à Coordenadoria de Compras</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="sec-title">Por e-mail <small>Quatro avisos automáticos — ninguém precisa abrir tela nenhuma</small></h2>
+      <div class="guia-grid">
+
+        <div class="guia-card">
+          <h3>⏰ Alerta de Vencimento</h3>
+          <p>Quando uma ata chega a 60 e depois a 30 dias do vencimento, avisa a área responsável para
+          que a renovação não passe batido.</p>
+          <div class="meta">
+            <span>Recebe: <b>pl-dead@ifsul.edu.br</b></span>
+            <span>Frequência: <b>verificação diária, 8h</b></span>
+          </div>
+        </div>
+
+        <div class="guia-card">
+          <h3>📅 Resumo Mensal</h3>
+          <p>Todo início de mês, uma visão geral única com todas as atas que vencem nos próximos 45
+          dias, pra Administração planejar com calma.</p>
+          <div class="meta">
+            <span>Recebe: <b>pl-dead@ifsul.edu.br</b></span>
+            <span>Frequência: <b>dia 1º de cada mês, 8h</b></span>
+          </div>
+        </div>
+
+        <div class="guia-card">
+          <h3>✉️ Solicitação de Cadastro</h3>
+          <p>Toda segunda-feira, 8h, o sistema verifica se há ata pendente de cadastro — só manda
+          e-mail se houver alguma; se não houver, não manda nada naquela semana. Vem com um link
+          direto pra planilha de preenchimento em lote. <i>(recurso opcional, ainda não ativado)</i></p>
+          <div class="meta">
+            <span>Recebe: <b>pl-compras@ifsul.edu.br</b></span>
+            <span>Frequência: <b>toda segunda, 8h — só se houver pendência</b></span>
+          </div>
+        </div>
+
+        <div class="guia-card">
+          <h3>📡 Aviso do Radar</h3>
+          <p>Quando um pregão em que o campus aderiu como "carona" (Radar de Atas Participantes)
+          muda de estágio — por exemplo, vira Ata de Registro de Preços — o sistema avisa na hora,
+          sem esperar nenhuma verificação manual.</p>
+          <div class="meta">
+            <span>Recebe: <b>pl-dead@ifsul.edu.br</b></span>
+            <span>Frequência: <b>conforme o pregão muda de estágio</b></span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="sec-title">Perguntas frequentes</h2>
+      <div class="faq-guia">
+        <details open>
+          <summary>Por que esse pregão não tem uma Ata de Registro de Preços?</summary>
+          <div class="a">Só pregões feitos pelo <b>SRP (Sistema de Registro de Preços)</b> geram Ata.
+          Um pregão tradicional — mesmo homologado e mesmo aparecendo no Compras.gov.br — nunca vai ter
+          ata correspondente. Não é erro de sincronização: é assim que a modalidade funciona.</div>
+        </details>
+        <details>
+          <summary>Não tenho o PIN da Gestão de Atas ou do Radar. O que eu faço?</summary>
+          <div class="a">O PIN não fica em nenhum documento público — ele é passado diretamente pela
+          <b>Coordenadoria de Compras e Licitações</b>. Se você precisa de acesso, fale com a
+          Coordenadoria.</div>
+        </details>
+        <details>
+          <summary>Encontrei um erro ou tenho uma sugestão. Pra quem eu falo?</summary>
+          <div class="a">Escreva para <b>pl-compras@ifsul.edu.br</b> — é o canal oficial para dúvidas,
+          correções e sugestões sobre o sistema de Atas.</div>
+        </details>
+      </div>
+    </section>
+
+  </div><!-- /viewGuia -->
+
+</main>
+
+<!-- ===== Modal: comparar entre atas ===== -->
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal-top">
+      <div>
+        <h2 id="modalTitulo">Comparar entre atas</h2>
+        <p id="modalSub"></p>
+      </div>
+      <button class="fechar" id="btnFechar" type="button">Fechar ✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlayBoasVindas">
+  <div class="modal" style="max-width:480px" role="dialog" aria-modal="true" aria-labelledby="boasVindasTitulo">
+    <div class="modal-top">
+      <h2 id="boasVindasTitulo">Bem-vindo(a)</h2>
+      <button class="fechar" id="btnFecharBoasVindas" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0 0 16px">Olá! Este site é uma iniciativa da Coordenadoria de Compras e Licitações do Câmpus Pelotas. Encontrou algum erro ou tem alguma sugestão? Escreva para pl-compras@ifsul.edu.br.</p>
+      <div style="text-align:right"><button class="btn" id="btnOkBoasVindas" type="button">OK</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   CAMADA DE DADOS
+   ========================================================================= */
+
+/* Base de exemplo. `dias` = dias até o fim da vigência a partir de hoje
+   (negativo = ata já vencida). Usado apenas para gerar os dados de exemplo. */
+var BASE_EXEMPLO = [
+  {numeroItem:1,  codItem:"150001", descricao:"Papel A4, alcalino, 75 g/m², branco, 210 x 297 mm, pacote com 500 folhas", pdm:"Papel para impressão", tipo:"Material", ata:"12/2025", compra:"90003/2025", dias:12,  fornecedor:"Distribuidora Sul Papel Ltda", cnpj:"04.312.775/0001-62", valorUnitario:22.90, qtdRegistradaPelotas:4000, qtdEmpenhadaPelotas:3550, saldoTotalAta:9800},
+  {numeroItem:7,  codItem:"150001", descricao:"Papel A4, alcalino, 75 g/m², branco, 210 x 297 mm, pacote com 500 folhas", pdm:"Papel para impressão", tipo:"Material", ata:"44/2025", compra:"90017/2025", dias:118, fornecedor:"Comercial Bandeirante Suprimentos EIRELI", cnpj:"11.908.443/0001-07", valorUnitario:24.35, qtdRegistradaPelotas:2500, qtdEmpenhadaPelotas:400,  saldoTotalAta:7400},
+  {numeroItem:3,  codItem:"150001", descricao:"Papel A4, alcalino, 75 g/m², branco, 210 x 297 mm, pacote com 500 folhas", pdm:"Papel para impressão", tipo:"Material", ata:"07/2026", compra:"90004/2026", dias:281, fornecedor:"Papelaria Central do Sul Ltda", cnpj:"27.550.118/0001-31", valorUnitario:21.48, qtdRegistradaPelotas:3000, qtdEmpenhadaPelotas:120,  saldoTotalAta:11200},
+  {numeroItem:14, codItem:"464102", descricao:"Microcomputador portátil (notebook), processador i5, 16 GB RAM, SSD 512 GB, tela 14\"", pdm:"Microcomputador portátil", tipo:"Material", ata:"03/2026", compra:"90001/2026", dias:203, fornecedor:"TecnoRS Informática Ltda", cnpj:"18.774.209/0001-55", valorUnitario:4189.00, qtdRegistradaPelotas:60, qtdEmpenhadaPelotas:22, saldoTotalAta:210},
+  {numeroItem:9,  codItem:"464102", descricao:"Microcomputador portátil (notebook), processador i5, 16 GB RAM, SSD 512 GB, tela 14\"", pdm:"Microcomputador portátil", tipo:"Material", ata:"21/2025", compra:"90011/2025", dias:38,  fornecedor:"Nordeste Tech Comércio de Equipamentos S.A.", cnpj:"33.201.664/0001-90", valorUnitario:4525.50, qtdRegistradaPelotas:40, qtdEmpenhadaPelotas:37, saldoTotalAta:96},
+  {numeroItem:22, codItem:"278533", descricao:"Cadeira giratória, com braços reguláveis, assento e encosto em tela, base cromada", pdm:"Cadeira", tipo:"Material", ata:"15/2025", compra:"90008/2025", dias:5,   fornecedor:"Móveis Costa Doce Indústria Ltda", cnpj:"07.418.336/0001-14", valorUnitario:768.00, qtdRegistradaPelotas:180, qtdEmpenhadaPelotas:143, saldoTotalAta:520},
+  {numeroItem:2,  codItem:"389561", descricao:"Cartucho de toner preto para impressora laser monocromática, original do fabricante", pdm:"Cartucho de toner", tipo:"Material", ata:"12/2025", compra:"90003/2025", dias:12,  fornecedor:"Distribuidora Sul Papel Ltda", cnpj:"04.312.775/0001-62", valorUnitario:412.70, qtdRegistradaPelotas:220, qtdEmpenhadaPelotas:96, saldoTotalAta:640},
+  {numeroItem:5,  codItem:"234110", descricao:"Detergente líquido neutro concentrado para limpeza geral, frasco de 500 ml", pdm:"Saneante domissanitário", tipo:"Material", ata:"30/2025", compra:"90014/2025", dias:0,   fornecedor:"Higiene Total Comércio Ltda", cnpj:"22.905.771/0001-48", valorUnitario:0.82, qtdRegistradaPelotas:6000, qtdEmpenhadaPelotas:4260, saldoTotalAta:1740552},
+  {numeroItem:11, codItem:"455890", descricao:"Condicionador de ar tipo split hi-wall, 12.000 BTU/h, inverter, ciclo frio, classe A", pdm:"Condicionador de ar", tipo:"Material", ata:"09/2026", compra:"90006/2026", dias:311, fornecedor:"Clima Sul Refrigeração Ltda", cnpj:"14.660.028/0001-73", valorUnitario:2385.00, qtdRegistradaPelotas:70, qtdEmpenhadaPelotas:9, saldoTotalAta:340},
+  {numeroItem:4,  codItem:"612340", descricao:"Água mineral natural sem gás, garrafão retornável de 20 litros", pdm:"Água mineral", tipo:"Material", ata:"30/2025", compra:"90014/2025", dias:0,   fornecedor:"Fonte Serrana Distribuidora ME", cnpj:"09.117.554/0001-26", valorUnitario:13.40, qtdRegistradaPelotas:1200, qtdEmpenhadaPelotas:1188, saldoTotalAta:3600},
+  {numeroItem:31, codItem:"150442", descricao:"Caneta esferográfica, tinta azul, corpo transparente, escrita média 1,0 mm", pdm:"Caneta esferográfica", tipo:"Material", ata:"44/2025", compra:"90017/2025", dias:118, fornecedor:"Comercial Bandeirante Suprimentos EIRELI", cnpj:"11.908.443/0001-07", valorUnitario:1.19, qtdRegistradaPelotas:9000, qtdEmpenhadaPelotas:2100, saldoTotalAta:32000},
+  {numeroItem:8,  codItem:"522119", descricao:"Projetor multimídia, 4.000 lúmens, resolução WUXGA, entradas HDMI e USB", pdm:"Projetor multimídia", tipo:"Material", ata:"21/2025", compra:"90011/2025", dias:38,  fornecedor:"Nordeste Tech Comércio de Equipamentos S.A.", cnpj:"33.201.664/0001-90", valorUnitario:3140.00, qtdRegistradaPelotas:24, qtdEmpenhadaPelotas:6, saldoTotalAta:80},
+  {numeroItem:17, codItem:"331002", descricao:"Luva para procedimento não cirúrgico, látex, sem pó, tamanho M, caixa com 100 unidades", pdm:"Luva para procedimento", tipo:"Material", ata:"15/2025", compra:"90008/2025", dias:5,   fornecedor:"MedSul Hospitalar Distribuidora Ltda", cnpj:"29.043.812/0001-05", valorUnitario:38.60, qtdRegistradaPelotas:500, qtdEmpenhadaPelotas:318, saldoTotalAta:1900},
+  {numeroItem:6,  codItem:"402551", descricao:"Quadro branco magnético, moldura de alumínio, 1.200 x 900 mm, com suporte para apagador", pdm:"Quadro branco", tipo:"Material", ata:"07/2026", compra:"90004/2026", dias:281, fornecedor:"Móveis Costa Doce Indústria Ltda", cnpj:"07.418.336/0001-14", valorUnitario:429.90, qtdRegistradaPelotas:90, qtdEmpenhadaPelotas:14, saldoTotalAta:300},
+  {numeroItem:19, codItem:"178993", descricao:"Café torrado e moído, tradicional, embalagem a vácuo de 500 g, selo de pureza ABIC", pdm:"Café", tipo:"Material", ata:"12/2025", compra:"90003/2025", dias:12,  fornecedor:"Alimenta Sul Comércio de Gêneros Ltda", cnpj:"31.226.907/0001-88", valorUnitario:19.75, qtdRegistradaPelotas:2400, qtdEmpenhadaPelotas:1980, saldoTotalAta:7200},
+  {numeroItem:12, codItem:"601122", descricao:"Roçadeira costal a gasolina, motor 2 tempos, cilindrada mínima de 42 cm³", pdm:"Roçadeira", tipo:"Material", ata:"20/2024", compra:"90009/2024", dias:-23, fornecedor:"AgroCampo Máquinas Ltda", cnpj:"16.339.470/0001-19", valorUnitario:2190.00, qtdRegistradaPelotas:8, qtdEmpenhadaPelotas:3, saldoTotalAta:26},
+  {numeroItem:26, codItem:"288740", descricao:"Armário de aço, 2 portas, 4 prateleiras reguláveis, chapa 26, pintura epóxi cinza", pdm:"Armário", tipo:"Material", ata:"20/2024", compra:"90009/2024", dias:-74, fornecedor:"Aço Forte Mobiliário Corporativo Ltda", cnpj:"25.780.113/0001-52", valorUnitario:1147.00, qtdRegistradaPelotas:45, qtdEmpenhadaPelotas:41, saldoTotalAta:150},
+  {numeroItem:13, codItem:"349980", descricao:"Multímetro digital true RMS, categoria III 600 V, com pontas de prova e maleta", pdm:"Multímetro", tipo:"Material", ata:"03/2026", compra:"90001/2026", dias:203, fornecedor:"Instrumental Técnica Comércio Ltda", cnpj:"12.554.008/0001-77", valorUnitario:534.80, qtdRegistradaPelotas:30, qtdEmpenhadaPelotas:4, saldoTotalAta:110},
+  {numeroItem:10, codItem:"470331", descricao:"Impressora multifuncional laser monocromática, 40 ppm, rede e duplex automático", pdm:"Impressora", tipo:"Material", ata:"09/2026", compra:"90006/2026", dias:311, fornecedor:"TecnoRS Informática Ltda", cnpj:"18.774.209/0001-55", valorUnitario:2874.00, qtdRegistradaPelotas:35, qtdEmpenhadaPelotas:2, saldoTotalAta:120},
+  {numeroItem:28, codItem:"555012", descricao:"Cabo de rede U/UTP categoria 6, CMX, caixa com 305 metros, cor azul", pdm:"Cabo de rede", tipo:"Material", ata:"21/2025", compra:"90011/2025", dias:38,  fornecedor:"Rede Viva Telecom Materiais Ltda", cnpj:"20.671.395/0001-44", valorUnitario:789.00, qtdRegistradaPelotas:40, qtdEmpenhadaPelotas:11, saldoTotalAta:160},
+  {numeroItem:15, codItem:"199877", descricao:"Tinta acrílica premium, acabamento fosco, cor branco neve, lata de 18 litros", pdm:"Tinta imobiliária", tipo:"Material", ata:"15/2025", compra:"90008/2025", dias:5,   fornecedor:"Cores do Sul Tintas e Vernizes Ltda", cnpj:"08.902.147/0001-36", valorUnitario:398.50, qtdRegistradaPelotas:160, qtdEmpenhadaPelotas:88, saldoTotalAta:520},
+  {numeroItem:33, codItem:"701455", descricao:"Serviço de manutenção preventiva e corretiva de elevadores, por unidade/mês", pdm:"Manutenção de elevador", tipo:"Serviço", ata:"07/2026", compra:"90004/2026", dias:281, fornecedor:"Eleva Serviços Prediais Ltda", cnpj:"35.114.660/0001-21", valorUnitario:1450.00, qtdRegistradaPelotas:24, qtdEmpenhadaPelotas:8, saldoTotalAta:96}
+];
+
+var HOJE = (function(){ var d=new Date(); d.setHours(0,0,0,0); return d; })();
+var ULTIMA_ATUALIZACAO = new Date(HOJE.getTime() - 86400000);
+
+function _somaDias(base, n){ var d = new Date(base.getTime()); d.setDate(d.getDate()+n); return d; }
+function _iso(d){
+  var m = String(d.getMonth()+1); if(m.length<2) m="0"+m;
+  var dia = String(d.getDate()); if(dia.length<2) dia="0"+dia;
+  return d.getFullYear()+"-"+m+"-"+dia;
+}
+
+/* Materializa a base de exemplo no formato do modelo de dados. */
+var ITENS = BASE_EXEMPLO.map(function(o, i){
+  var fim = _somaDias(HOJE, o.dias);
+  var ini = _somaDias(fim, -365);
+  var saldoPelotas = o.qtdRegistradaPelotas - o.qtdEmpenhadaPelotas;
+  return {
+    id: i+1,
+    numeroItem: o.numeroItem,
+    codItem: o.codItem,
+    descricao: o.descricao,
+    pdm: o.pdm,
+    tipo: o.tipo,
+    ata: o.ata,
+    linkPncp: "https://pncp.gov.br/app/atas?q=" + encodeURIComponent(o.ata),
+    compra: o.compra,
+    vigenciaInicio: _iso(ini),
+    vigenciaFim: _iso(fim),
+    diffDias: o.dias,
+    fornecedor: o.fornecedor,
+    cnpj: o.cnpj,
+    valorUnitario: o.valorUnitario,
+    qtdRegistradaPelotas: o.qtdRegistradaPelotas,
+    qtdEmpenhadaPelotas: o.qtdEmpenhadaPelotas,
+    saldoPelotas: saldoPelotas,
+    saldoTotalAta: o.saldoTotalAta
+  };
+});
+
+/* -------------------------------------------------------------------------
+   >>> AQUI SERÁ CONECTADO AO SERVIDOR (Apps Script) <<<
+   Substituir o corpo por google.script.run.withSuccessHandler(...).buscarItens(params).
+   Contrato: recebe params, devolve Promise de array de itens no modelo de dados.
+   params = { modo:"termo"|"catmat"|"ata", termo, venc:""|"30"|"45"|"60"|"90",
+              pdm, fornecedor, ordem:"vencimento"|"saldo"|"preco"|"descricao" }
+   ------------------------------------------------------------------------- */
+/* Compara termo de busca de "Nº da Ata" contra o valor real da ata (ex.: "00054/2025").
+   1) tenta substring literal (comportamento já existente, não regride nada).
+   2) se não bateu, tenta interpretar os dois como NÚMERO/ANO (zeros à esquerda
+      no número e ano com 2 ou 4 dígitos não importam) e compara numericamente.
+   3) se termo não parece NÚMERO/ANO, cai no comportamento atual (não acha). */
+function casaAta_(termo, ataStr){
+  var ata = normalizar(ataStr);
+  if(ata.indexOf(termo) !== -1) return true;
+  var padrao = /^(\d+)\/(\d{2}|\d{4})$/;
+  var mTermo = termo.match(padrao);
+  if(!mTermo) return false;
+  var mAta = ata.match(padrao);
+  if(!mAta) return false;
+  var anoTermo = mTermo[2].length === 2 ? (2000 + parseInt(mTermo[2],10)) : parseInt(mTermo[2],10);
+  var anoAta = mAta[2].length === 2 ? (2000 + parseInt(mAta[2],10)) : parseInt(mAta[2],10);
+  return parseInt(mTermo[1],10) === parseInt(mAta[1],10) && anoTermo === anoAta;
+}
+
+function buscarItens(params){
+  return new Promise(function(resolve, reject){
+    setTimeout(function(){
+      try{
+        var termo = normalizar(params.termo || "");
+        var res = ITENS.filter(function(it){
+          if(termo){
+            if(params.modo === "catmat"){
+              if(String(it.codItem).indexOf(termo.replace(/\D/g,"")) === -1) return false;
+            } else if(params.modo === "ata"){
+              if(!casaAta_(termo, it.ata)) return false;
+            } else {
+              var alvo = normalizar(it.descricao+" "+it.pdm+" "+it.codItem+" "+it.fornecedor+" "+it.cnpj+" "+it.compra+" "+it.tipo);
+              var palavras = termo.split(/\s+/).filter(Boolean);
+              for(var i=0;i<palavras.length;i++){ if(!casaPalavra(palavras[i], alvo)) return false; }
+            }
+          }
+          if(params.venc){
+            var lim = parseInt(params.venc,10);
+            if(!(it.diffDias >= 0 && it.diffDias <= lim)) return false;
+          }
+          if(params.pdm && it.pdm !== params.pdm) return false;
+          if(params.fornecedor && it.fornecedor !== params.fornecedor) return false;
+          if(params.somenteVigentes && it.diffDias < 0) return false;
+          return true;
+        });
+        resolve(ordenar(res, params.ordem));
+      }catch(e){ reject(e); }
+    }, 420);
+  });
+}
+
+/* -------------------------------------------------------------------------
+   >>> AQUI SERÁ CONECTADO AO SERVIDOR (Apps Script) <<<
+   Substituir o corpo por google.script.run.withSuccessHandler(...).analisarLote(linhas).
+   Contrato: recebe array de strings, devolve Promise de array
+   { linha, texto, match:"codigo"|"forte"|"parcial"|"nenhum", item|null }
+   ------------------------------------------------------------------------- */
+function analisarLote(linhas){
+  return new Promise(function(resolve, reject){
+    setTimeout(function(){
+      try{
+        // Ordena uma lista de itens: vigentes primeiro, depois por vencimento mais próximo.
+        var vigentesPrimeiro = function(a, b){
+          var va = a.diffDias >= 0, vb = b.diffDias >= 0;
+          if(va !== vb) return va ? -1 : 1;
+          return a.diffDias - b.diffDias;
+        };
+        resolve(linhas.map(function(texto, idx){
+          var t = normalizar(texto);
+          var codigo = (texto.match(/\b\d{5,7}\b/) || [])[0];
+          var itens = [], usados = {}, matchTipo = null;
+
+          // 1) Código exato: todas as atas com aquele CATMAT (vigentes primeiro). Não damos
+          //    "return" aqui — o texto também roda, pra não perder o caso em que o número na
+          //    verdade fazia parte da descrição (e por acaso coincide com um CATMAT real).
+          if(codigo){
+            var porCod = ITENS.filter(function(it){ return String(it.codItem) === codigo; });
+            if(porCod.length){
+              porCod.sort(vigentesPrimeiro);
+              porCod.forEach(function(it){ itens.push(it); usados[it.id] = 1; });
+              matchTipo = "codigo";
+            }
+          }
+
+          // 2) Texto: pontua contra desc+PDM+fornecedor+CNPJ+compra+tipo (mesma riqueza da aba),
+          //    com tolerância a erro de digitação, e acrescenta TODAS as correspondências >= 0.35.
+          var palavras = t.replace(/\b\d{5,7}\b/g,"").split(/\s+/)
+                          .filter(function(p){ return p.length > 2; });
+          if(palavras.length){
+            var candidatos = [];
+            ITENS.forEach(function(it){
+              var alvo = normalizar(it.descricao+" "+it.pdm+" "+it.fornecedor+" "+it.cnpj+" "+it.compra+" "+it.tipo);
+              var acertos = 0;
+              palavras.forEach(function(p){ if(casaPalavra(p, alvo)) acertos++; });
+              var score = acertos / palavras.length;
+              if(score >= 0.35) candidatos.push({it:it, score:score});
+            });
+            candidatos.sort(function(a, b){
+              if(b.score !== a.score) return b.score - a.score;
+              return vigentesPrimeiro(a.it, b.it);
+            });
+            if(!matchTipo && candidatos.length) matchTipo = candidatos[0].score >= 0.6 ? "forte" : "parcial";
+            candidatos.forEach(function(c){ if(!usados[c.it.id]){ itens.push(c.it); usados[c.it.id] = 1; } });
+          }
+
+          if(!itens.length) return {linha:idx+1, texto:texto, match:"nenhum", itens:[]};
+          return {linha:idx+1, texto:texto, match:matchTipo || "nenhum", itens:itens};
+        }));
+      }catch(e){ reject(e); }
+    }, 520);
+  });
+}
+
+/* =========================================================================
+   UTILIDADES
+   ========================================================================= */
+function normalizar(s){
+  return String(s).toLowerCase()
+    .normalize ? String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim()
+               : String(s).toLowerCase().trim();
+}
+/* Dist\u00e2ncia de edi\u00e7\u00e3o \u2264 1 (uma troca/inser\u00e7\u00e3o/remo\u00e7\u00e3o). R\u00e1pida: sai cedo se passar de 1. */
+function _dist1(a, b){
+  if(a === b) return true;
+  var la = a.length, lb = b.length;
+  if(Math.abs(la - lb) > 1) return false;
+  var i = 0, j = 0, diff = 0;
+  while(i < la && j < lb){
+    if(a[i] === b[j]){ i++; j++; continue; }
+    if(++diff > 1) return false;
+    if(la > lb) i++; else if(lb > la) j++; else { i++; j++; }
+  }
+  if(i < la || j < lb) diff++;
+  return diff <= 1;
+}
+/* Uma palavra "casa" o alvo se for substring OU (para palavras longas) se algum token do alvo
+   estiver a 1 caractere de dist\u00e2ncia \u2014 tolera erros de digita\u00e7\u00e3o tipo "parafuzo"/"parafuso". */
+function casaPalavra(p, alvo){
+  if(alvo.indexOf(p) !== -1) return true;
+  if(p.length < 5) return false;                 // curtas: s\u00f3 substring (evita falso positivo)
+  var toks = alvo.split(/[^a-z0-9]+/);
+  for(var i = 0; i < toks.length; i++){
+    if(Math.abs(toks[i].length - p.length) <= 1 && _dist1(p, toks[i])) return true;
+  }
+  return false;
+}
+function ordenar(arr, ordem){
+  var a = arr.slice();
+  if(ordem === "saldo")      a.sort(function(x,y){ return y.saldoPelotas - x.saldoPelotas; });
+  else if(ordem === "preco") a.sort(function(x,y){ return x.valorUnitario - y.valorUnitario; });
+  else if(ordem === "descricao") a.sort(function(x,y){ return x.descricao.localeCompare(y.descricao,"pt-BR"); });
+  else a.sort(function(x,y){ return x.diffDias - y.diffDias; });
+  return a;
+}
+var fmtNum = function(n){ return new Intl.NumberFormat("pt-BR").format(n); };
+var fmtMoeda = function(n){ return new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:2}).format(n); };
+function fmtData(iso){
+  if(!iso) return "—";
+  var p = iso.split("-");
+  return p[2]+"/"+p[1]+"/"+p[0];
+}
+function situacao(d){
+  if(d < 0)   return {txt:"Vencida", cls:"tag-venc"};
+  if(d === 0) return {txt:"Vence hoje", cls:"tag-hoje"};
+  if(d <= 45) return {txt:"Vence em "+d+(d===1?" dia":" dias"), cls:"tag-alerta"};
+  return {txt:"Vigente", cls:"tag-ok"};
+}
+function classeLinha(d){ return d < 0 ? "r-venc" : (d <= 45 ? "r-45" : ""); }
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function $(id){ return document.getElementById(id); }
+
+/** Lê o Nº de ata vindo de ?ata= na URL (Card 32), injetado pelo doGet(e) do Apps Script
+ *  (Site_Consulta.js) no <script id="ataParamData" type="application/json"> acima — nunca via
+ *  window.location.search (não confiável no iframe sandboxed do Web App). Fora do Apps Script
+ *  (arquivo aberto direto ou servidor local de teste), o conteúdo continua sendo o placeholder
+ *  literal do scriptlet, que não é JSON válido — o catch trata isso como "sem parâmetro", sem
+ *  quebrar a página. */
+function lerAtaParam_(){
+  try {
+    var el = $("ataParamData");
+    if(!el) return "";
+    var v = JSON.parse(el.textContent || '""');
+    return (typeof v === "string") ? v.trim() : "";
+  } catch(e){ return ""; }
+}
+
+/* Textos dos pontos de ajuda que são montados via JS (editor de ata) — reaproveitados do Card 8. */
+var TXT_AJUDA_ALERTAR = 'Se marcado "Sim", o sistema envia e-mails de aviso quando essa ata estiver perto de vencer (60 e 30 dias antes). Marque "Não" se não quiser mais receber esses avisos para esta ata.';
+var TXT_AJUDA_OBS = 'Espaço livre para anotações internas sobre esta ata — por exemplo, combinados com o fornecedor ou informações que a equipe precisa lembrar. Não é enviado ao fornecedor nem aparece na consulta pública.';
+
+/* =========================================================================
+   AJUDA POR HOVER (Card 25) — substitui o "modo Ajuda" dos Cards 10/11
+   (botão liga/desliga + trilhos fixos nas bordas + linha conectora) por um
+   único tooltip (`#ajudaTooltip`), mostrado ao passar o mouse ou focar
+   (Tab) em qualquer [data-ajuda], e escondido ao tirar o mouse/foco.
+   Reaproveita 100% os textos/atributos `data-ajuda` já escritos nos Cards
+   8/10/11 — só troca o gatilho e o visual.
+   ========================================================================= */
+var _ajudaAlvoAtual = null; // elemento que o tooltip atual está explicando
+
+// Um elemento [data-ajuda] só deve mostrar ajuda se estiver realmente visível na tela —
+// escondido (aba/painel fechado) ou coberto por um modal/overlay aberto não conta (lição do
+// Card 10: elementos de fundo continuam "visíveis" pro layout mesmo cobertos por um overlay).
+function ajudaElementoVisivel_(el){
+  if(el.offsetParent === null) return false;
+  if($("overlayBoasVindas").classList.contains('aberto')) return false;
+  if($("overlay").classList.contains('aberto') && !$("overlay").contains(el)) return false;
+  return true;
+}
+function ajudaMostrar_(el){
+  var texto = el.getAttribute('data-ajuda');
+  if(!texto || !ajudaElementoVisivel_(el)) return;
+  _ajudaAlvoAtual = el;
+  var box = $('ajudaTooltip');
+  box.textContent = texto;
+  box.hidden = false;
+  var r = el.getBoundingClientRect();
+  var mb = box.getBoundingClientRect();
+  var x = Math.min(Math.max(8, r.left), window.innerWidth - mb.width - 8);
+  var abaixo = r.bottom + 8;
+  var cabeAbaixo = abaixo + mb.height <= window.innerHeight - 24; // 24px: sobra espaço pra .scroll-fixo (Card 15)
+  var y = cabeAbaixo ? abaixo : Math.max(8, r.top - mb.height - 8);
+  box.style.left = x + 'px';
+  box.style.top = y + 'px';
+}
+function ajudaEsconder_(){
+  _ajudaAlvoAtual = null;
+  $('ajudaTooltip').hidden = true;
+}
+
+// Sem hover disponível (touch/mobile) — cai pro padrão "tocar mostra, tocar de novo ou tocar
+// fora esconde" (mesmo padrão do Card 8), já que passar o mouse não existe nesses aparelhos.
+var _ajudaSemHover = !!(window.matchMedia && window.matchMedia('(hover: none)').matches);
+
+document.addEventListener('mouseover', function(e){
+  if(_ajudaSemHover) return;
+  var el = e.target.closest && e.target.closest('[data-ajuda]');
+  if(el) ajudaMostrar_(el);
+});
+document.addEventListener('mouseout', function(e){
+  if(_ajudaSemHover) return;
+  var el = e.target.closest && e.target.closest('[data-ajuda]');
+  if(el && el === _ajudaAlvoAtual) ajudaEsconder_();
+});
+document.addEventListener('focusin', function(e){
+  var el = e.target.closest && e.target.closest('[data-ajuda]');
+  if(el) ajudaMostrar_(el);
+});
+document.addEventListener('focusout', function(e){
+  var el = e.target.closest && e.target.closest('[data-ajuda]');
+  if(el && el === _ajudaAlvoAtual) ajudaEsconder_();
+});
+// No touch, vários [data-ajuda] são botões/labels com ação própria (trocar de aba, filtrar,
+// focar um campo) — o 1º toque só mostra a ajuda e BLOQUEIA essa ação; o 2º toque no mesmo
+// elemento fecha a ajuda e deixa a ação normal acontecer (padrão comum de "hover simulado" em
+// telas de toque). Toque fora de qualquer [data-ajuda] sempre fecha.
+document.addEventListener('click', function(e){
+  if(!_ajudaSemHover) return;
+  var el = e.target.closest && e.target.closest('[data-ajuda]');
+  if(!el){ ajudaEsconder_(); return; }
+  if(_ajudaAlvoAtual === el){ ajudaEsconder_(); return; }
+  e.preventDefault(); e.stopPropagation();
+  ajudaMostrar_(el);
+}, true);
+window.addEventListener('scroll', ajudaEsconder_, true);
+window.addEventListener('resize', ajudaEsconder_);
+
+/* =========================================================================
+   BARRA DE ROLAGEM FIXA (Card 15) — espelha o scroll horizontal real do
+   `.tabela-wrap` visível na tela (Resultados, Painel de Gestão, Busca em
+   lote, Radar ou a tabela de "Comparar entre atas" dentro do modal) numa
+   barra fixa no rodapé da JANELA, sempre visível, já que a barra nativa
+   do container só aparece rolando a página inteira até o fim da tabela.
+   Detecta sozinha qual tabela está "ativa" (a primeira visível na tela
+   que tiver overflow de verdade) via MutationObserver, em vez de exigir
+   uma chamada manual em cada função de render — menos risco de esquecer
+   um caso e não toca no código já existente desses renders.
+   ========================================================================= */
+var _sfWrap = null;   // .tabela-wrap atualmente espelhado pela barra fixa
+var _sfSync = false;  // evita loop de eventos scroll entre a barra e a tabela real
+
+function _sfCandidatos_(){
+  // Com o modal "Comparar entre atas" aberto, só considera a tabela de dentro dele —
+  // mesma lógica do modo Ajuda (Card 11) pra não "ver através" do overlay.
+  var modalAberto = $("overlay") && $("overlay").classList.contains('aberto');
+  var seletor = modalAberto ? '#overlay.aberto .tabela-wrap' : '.tabela-wrap';
+  return Array.prototype.slice.call(document.querySelectorAll(seletor)).filter(function(w){
+    if(w.offsetParent === null) return false; // aba/painel escondido (mostrarAba/hidden)
+    var r = w.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+  });
+}
+function _sfOnWrapScroll_(){
+  if(_sfSync || this !== _sfWrap) return;
+  _sfSync = true; $("scrollFixo").scrollLeft = this.scrollLeft; _sfSync = false;
+}
+function _sfOnBarraScroll_(){
+  if(_sfSync || !_sfWrap) return;
+  _sfSync = true; _sfWrap.scrollLeft = $("scrollFixo").scrollLeft; _sfSync = false;
+}
+function atualizarScrollFixo_(){
+  var candidatos = _sfCandidatos_().filter(function(w){ return (w.scrollWidth - w.clientWidth) > 2; });
+  candidatos.sort(function(a,b){ return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+  var alvo = candidatos[0] || null;
+
+  if(alvo !== _sfWrap){
+    if(_sfWrap) _sfWrap.removeEventListener('scroll', _sfOnWrapScroll_);
+    _sfWrap = alvo;
+    if(_sfWrap) _sfWrap.addEventListener('scroll', _sfOnWrapScroll_);
+  }
+
+  var barra = $("scrollFixo");
+  if(!barra) return;
+  if(!_sfWrap){ barra.hidden = true; return; }
+
+  // Se a "cad-bar" (formulário de aplicar área em lote, Painel de Gestão) estiver visível
+  // perto do rodapé, sobe a barra fixa pra cima dela — os dois são ancorados no rodapé da
+  // janela e não podem ocupar o mesmo espaço, senão a barra cobre o botão "Salvar cadastro".
+  var offsetBaixo = 0;
+  var cadBar = $("cadBar");
+  if(cadBar && !cadBar.hidden){
+    var rc = cadBar.getBoundingClientRect();
+    if(rc.bottom > 0 && rc.top < window.innerHeight){
+      offsetBaixo = Math.max(0, window.innerHeight - rc.top);
+    }
+  }
+  barra.style.bottom = offsetBaixo + 'px';
+
+  $("scrollFixoInner").style.width = _sfWrap.scrollWidth + 'px';
+  barra.hidden = false;
+  if(!_sfSync && barra.scrollLeft !== _sfWrap.scrollLeft) barra.scrollLeft = _sfWrap.scrollLeft;
+}
+var _sfPendente = false;
+function agendarScrollFixo_(){
+  if(_sfPendente) return;
+  _sfPendente = true;
+  requestAnimationFrame(function(){
+    _sfPendente = false;
+    atualizarScrollFixo_();
+  });
+}
+window.addEventListener('scroll', agendarScrollFixo_, true);
+window.addEventListener('resize', agendarScrollFixo_);
+new MutationObserver(agendarScrollFixo_).observe(document.body,
+  {childList:true, subtree:true, attributes:true, attributeFilter:['hidden','class','style']});
+
+/* =========================================================================
+   ESTADO
+   ========================================================================= */
+var estado = { resultados:[], mostrarVencidos:false, expandidos:{} };
+var estadoLote = { linhas:[] };
+
+/* =========================================================================
+   INICIALIZAÇÃO
+   ========================================================================= */
+function iniciar(){
+  $("ultimaAtualizacao").textContent = fmtData(_iso(ULTIMA_ATUALIZACAO)) + " às 05h30";
+
+  var vencendo = ITENS.filter(function(i){ return i.diffDias >= 0 && i.diffDias <= 30; }).length;
+  var atas = {}; ITENS.forEach(function(i){ if(i.diffDias >= 0) atas[i.ata] = 1; });
+  var atasVence = {}; ITENS.forEach(function(i){ if(i.diffDias >= 0 && i.diffDias <= 30) atasVence[i.ata] = 1; });
+  $("numVence").textContent = fmtNum(vencendo);
+  $("numVenceAtas").textContent = "espalhados em " + fmtNum(Object.keys(atasVence).length) + " atas diferentes";
+  $("numAtas").textContent  = fmtNum(Object.keys(atas).length);
+  $("numTotal").textContent = fmtNum(ITENS.filter(function(i){ return i.diffDias >= 0; }).length);
+
+  preencherSelect("fPdm", ITENS.map(function(i){ return i.pdm; }));
+  preencherSelect("fForn", ITENS.map(function(i){ return i.fornecedor; }));
+
+  // Deep-link ?ata=<num>/<ano> (Card 32, vindo do e-mail de Alerta de Vencimento): prepara os
+  // campos no modo "Ata" — a busca em si é disparada por quem chama iniciar() (_arrancar(), lá
+  // embaixo), então não chamamos executarBusca() aqui pra não buscar 2x. A aba "Consulta de
+  // Atas" já é a que aparece por padrão, e executarBusca() força mostrarAba('consulta') mesmo
+  // sem termo nenhum — nada extra a fazer pra "abrir na aba certa".
+  var ataParam = lerAtaParam_();
+  if(ataParam){
+    $("modo").value = "ata";
+    $("termo").value = ataParam;
+  }
+
+  $("btnBuscar").onclick = function(){ executarBusca(); };
+  $("termo").addEventListener("keydown", function(e){ if(e.key === "Enter") executarBusca(); });
+  ["modo","ordem","fVenc","fPdm","fForn"].forEach(function(id){
+    $(id).addEventListener("change", function(){ if(estado.resultados.length || $("termo").value) executarBusca(); });
+  });
+  $("toggleAv").onclick = function(){
+    var a = $("avancado"); a.classList.toggle("aberto");
+    this.textContent = a.classList.contains("aberto") ? "− Filtros avançados" : "+ Filtros avançados";
+  };
+  $("btnLimpar").onclick = function(){
+    $("fVenc").value=""; $("fPdm").value=""; $("fForn").value=""; $("termo").value="";
+    executarBusca();
+  };
+  $("btnVencidos").onclick = function(){
+    estado.mostrarVencidos = !estado.mostrarVencidos;
+    this.textContent = estado.mostrarVencidos ? "Ocultar vencidos" : "Mostrar vencidos recentes";
+    renderResultados();
+  };
+  $("btnCsv").onclick = exportarCsvResultados;
+  $("btnCopiar").onclick = copiarResultados;
+
+  $("cardVence").onclick = function(){
+    abrirAvancado(); $("fVenc").value = "30"; $("fPdm").value=""; $("fForn").value="";
+    $("termo").value = ""; $("ordem").value = "vencimento"; executarBusca();
+  };
+  $("cardAtas").onclick = function(){
+    abrirAvancado(); $("fVenc").value = ""; $("fPdm").value=""; $("fForn").value="";
+    $("termo").value = ""; executarBusca({somenteVigentes:true});
+  };
+  $("cardTotal").onclick = function(){
+    $("fVenc").value=""; $("fPdm").value=""; $("fForn").value=""; $("termo").value="";
+    executarBusca();
+  };
+
+  $("btnLote").onclick = executarLote;
+  $("btnLimparLote").onclick = function(){ $("lote").value=""; estadoLote.linhas=[]; $("areaLote").innerHTML=""; };
+  $("btnCsvLote").onclick = exportarCsvLote;
+  $("btnCopiarLote").onclick = copiarLote;
+
+  $("abaConsulta").onclick = function(){ mostrarAba('consulta'); };
+  $("abaPainel").onclick = function(){ mostrarAba('painel'); };
+  $("cadArea").addEventListener('change', onCadAreaChange);
+  $("cadSalvar").onclick = salvarControle;
+  $("painelEntrar").onclick = entrarPainel;
+  $("painelPin").addEventListener('keydown', function(e){ if(e.key === 'Enter') entrarPainel(); });
+  $("painelBusca").addEventListener('input', renderPainel);
+  $("painelSoSemArea").addEventListener('change', renderPainel);
+  $("painelCsv").onclick = exportarPainelCsv;
+  $("abaRadar").onclick = function(){ mostrarAba('radar'); };
+  $("abaGuia").onclick = function(){ mostrarAba('guia'); };
+  $("radarEntrarBtn").onclick = radarEntrar;
+  $("radarPinInput").addEventListener('keydown', function(e){ if(e.key === 'Enter') radarEntrar(); });
+  $("radCadastrar").onclick = radarCadastrar;
+  $("radRecarregar").onclick = radarCarregar;
+
+  $("scrollFixo").addEventListener('scroll', _sfOnBarraScroll_);
+  agendarScrollFixo_();
+
+  $("btnFechar").onclick = fecharModal;
+  $("overlay").addEventListener("click", function(e){ if(e.target === this) fecharModal(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      fecharModal();
+      ajudaEsconder_();
+      fecharAvisoBoasVindas_();
+    }
+  });
+
+  $("btnOkBoasVindas").onclick = fecharAvisoBoasVindas_;
+  $("btnFecharBoasVindas").onclick = fecharAvisoBoasVindas_;
+  $("overlayBoasVindas").addEventListener("click", function(e){ if(e.target === this) fecharAvisoBoasVindas_(); });
+  mostrarAvisoBoasVindas_();
+}
+
+// Aviso de boas-vindas (Card 9): só na Consulta de Atas, uma vez por navegador (localStorage).
+function mostrarAvisoBoasVindas_(){
+  var ja;
+  try { ja = localStorage.getItem('avisoBoasVindasVisto'); } catch(e){ ja = null; }
+  if (ja === '1') return;
+  $("overlayBoasVindas").classList.add('aberto');
+}
+function fecharAvisoBoasVindas_(){
+  $("overlayBoasVindas").classList.remove('aberto');
+  try { localStorage.setItem('avisoBoasVindasVisto', '1'); } catch(e){}
+}
+function abrirAvancado(){
+  $("avancado").classList.add("aberto");
+  $("toggleAv").textContent = "− Filtros avançados";
+}
+function preencherSelect(id, valores){
+  var sel = $(id), unicos = [];
+  valores.forEach(function(v){ if(unicos.indexOf(v) === -1) unicos.push(v); });
+  unicos.sort(function(a,b){ return a.localeCompare(b,"pt-BR"); });
+  unicos.forEach(function(v){
+    var o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o);
+  });
+}
+
+/* =========================================================================
+   BUSCA PRINCIPAL
+   ========================================================================= */
+function executarBusca(extra){
+  mostrarAba('consulta');
+  var params = {
+    modo: $("modo").value,
+    termo: $("termo").value,
+    venc: $("fVenc").value,
+    pdm: $("fPdm").value,
+    fornecedor: $("fForn").value,
+    ordem: $("ordem").value,
+    somenteVigentes: !!(extra && extra.somenteVigentes)
+  };
+  estado.expandidos = {};
+  $("contador").innerHTML = "Buscando…";
+  $("areaResultados").innerHTML = '<div class="estado"><div class="spinner"></div>Consultando a base de atas…</div>';
+
+  buscarItens(params).then(function(itens){
+    estado.resultados = itens || [];
+    renderResultados();
+  }).catch(function(err){
+    $("contador").innerHTML = "";
+    $("areaResultados").innerHTML =
+      '<div class="estado erro"><h3>Não foi possível concluir a consulta</h3>'+
+      '<p>Tente novamente em alguns instantes. Se o problema continuar, avise a Coordenadoria de Compras.</p>'+
+      '<p style="font-size:12px;color:#5b6672">Detalhe técnico: '+esc(err && err.message ? err.message : err)+'</p></div>';
+  });
+}
+
+function renderResultados(){
+  var todos = estado.resultados;
+  var vencidos = todos.filter(function(i){ return i.diffDias < 0; });
+  var visiveis = estado.mostrarVencidos ? todos : todos.filter(function(i){ return i.diffDias >= 0; });
+
+  $("btnVencidos").style.display = vencidos.length ? "" : "none";
+
+  if(!todos.length){
+    $("contador").innerHTML = "<strong>0</strong> itens encontrados";
+    $("areaResultados").innerHTML =
+      '<div class="estado"><h3>Nenhum item encontrado</h3>'+
+      '<p>Tente um termo mais curto (ex.: apenas <em>papel</em>), troque o modo de busca ou limpe os filtros de vencimento.</p></div>';
+    return;
+  }
+
+  var msg = "<strong>"+fmtNum(visiveis.length)+"</strong> "+(visiveis.length===1?"item encontrado":"itens encontrados");
+  if(vencidos.length && !estado.mostrarVencidos){
+    msg += " · "+fmtNum(vencidos.length)+" "+(vencidos.length===1?"vencido oculto":"vencidos ocultos");
+  }
+  $("contador").innerHTML = msg;
+
+  if(!visiveis.length){
+    $("areaResultados").innerHTML =
+      '<div class="estado"><h3>Só há itens de atas vencidas nesta busca</h3>'+
+      '<p>Use <strong>Mostrar vencidos recentes</strong> para vê-los.</p></div>';
+    return;
+  }
+
+  var html = '<div class="tabela-wrap"><table><thead><tr>'+
+    '<th>Nº item</th><th>Descrição</th><th>PDM</th><th>Ata</th><th>Compra</th>'+
+    '<th>Vigência</th><th class="num">Saldo Pelotas</th><th class="num">Valor unitário</th>'+
+    '<th>Fornecedor</th><th>Ações</th></tr></thead><tbody>';
+
+  visiveis.forEach(function(it){
+    var s = situacao(it.diffDias);
+    html += '<tr class="item '+classeLinha(it.diffDias)+'">'+
+      '<td class="num">'+it.numeroItem+'</td>'+
+      '<td class="desc"><b>'+esc(it.descricao)+'</b><div class="cod">CATMAT '+esc(it.codItem)+'</div></td>'+
+      '<td>'+esc(it.pdm)+'</td>'+
+      '<td class="nowrap">'+esc(it.ata)+'<div><a href="'+esc(it.linkPncp)+'" target="_blank" rel="noopener">ver no PNCP</a></div></td>'+
+      '<td class="nowrap">'+esc(it.compra)+'</td>'+
+      '<td class="nowrap">'+fmtData(it.vigenciaFim)+'<div style="margin-top:3px"><span class="tag '+s.cls+'">'+s.txt+'</span></div></td>'+
+      '<td class="num">'+fmtNum(it.saldoPelotas)+'</td>'+
+      '<td class="num">'+fmtMoeda(it.valorUnitario)+'</td>'+
+      '<td>'+esc(it.fornecedor)+'</td>'+
+      '<td><div class="acoes-item">'+
+        '<button class="btn-linha" type="button" data-det="'+it.id+'">'+(estado.expandidos[it.id]?"ocultar detalhes":"ver detalhes")+'</button>'+
+        '<button class="btn-linha" type="button" data-cmp="'+it.id+'">Comparar entre atas</button>'+
+      '</div></td></tr>';
+
+    if(estado.expandidos[it.id]){
+      html += '<tr class="det"><td colspan="10"><div class="det-in"><div class="det-grid">'+
+        detItem("Cód. CATMAT", it.codItem)+
+        detItem("Tipo", it.tipo)+
+        detItem("Vigência inicial", fmtData(it.vigenciaInicio))+
+        detItem("CNPJ", it.cnpj)+
+        detItem("Qtd. registrada (Pelotas)", fmtNum(it.qtdRegistradaPelotas))+
+        detItem("Qtd. empenhada (Pelotas)", fmtNum(it.qtdEmpenhadaPelotas))+
+        detItem("Saldo total da ata", fmtNum(it.saldoTotalAta))+
+      '</div></div></td></tr>';
+    }
+  });
+
+  html += '</tbody></table></div>';
+  $("areaResultados").innerHTML = html;
+
+  var area = $("areaResultados");
+  area.querySelectorAll("[data-det]").forEach(function(b){
+    b.onclick = function(){
+      var id = this.getAttribute("data-det");
+      estado.expandidos[id] = !estado.expandidos[id];
+      renderResultados();
+    };
+  });
+  area.querySelectorAll("[data-cmp]").forEach(function(b){
+    b.onclick = function(){ abrirComparacao(this.getAttribute("data-cmp")); };
+  });
+  ajudaEsconder_();
+}
+function detItem(k,v){
+  return '<div class="det-item"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div></div>';
+}
+
+/* =========================================================================
+   COMPARAR ENTRE ATAS
+   ========================================================================= */
+function abrirComparacao(id){
+  var base = null;
+  ITENS.forEach(function(i){ if(String(i.id) === String(id)) base = i; });
+  if(!base) return;
+
+  var lista = ITENS.filter(function(i){ return i.codItem === base.codItem; });
+  lista = ordenar(lista, "vencimento");
+
+  var vig = lista.filter(function(i){ return i.diffDias >= 0; });
+  var refPreco = (vig.length ? vig : lista).slice().sort(function(a,b){ return a.valorUnitario - b.valorUnitario; })[0];
+  var refSaldo = (vig.length ? vig : lista).slice().sort(function(a,b){ return b.saldoPelotas - a.saldoPelotas; })[0];
+
+  $("modalSub").textContent = base.descricao + " · CATMAT " + base.codItem;
+
+  var corpo;
+  if(lista.length < 2){
+    corpo = '<div class="estado"><h3>Este item aparece em apenas uma ata</h3>'+
+            '<p>Não há outra ata vigente com o código CATMAT '+esc(base.codItem)+' para comparar.</p></div>';
+  } else {
+    corpo = '<div class="tabela-wrap"><table style="min-width:760px"><thead><tr>'+
+      '<th>Ata</th><th>Fornecedor</th><th class="num">Preço unit.</th>'+
+      '<th class="num">Saldo Pelotas</th><th>Vigência</th></tr></thead><tbody>';
+    lista.forEach(function(i){
+      var s = situacao(i.diffDias);
+      var ehPreco = refPreco && i.id === refPreco.id;
+      var ehSaldo = refSaldo && i.id === refSaldo.id;
+      corpo += '<tr class="item '+classeLinha(i.diffDias)+'">'+
+        '<td class="nowrap">'+esc(i.ata)+'<div><a href="'+esc(i.linkPncp)+'" target="_blank" rel="noopener">ver no PNCP</a></div></td>'+
+        '<td>'+esc(i.fornecedor)+'</td>'+
+        '<td class="num'+(ehPreco?' melhor':'')+'">'+fmtMoeda(i.valorUnitario)+(ehPreco?'<span class="pill">menor preço</span>':'')+'</td>'+
+        '<td class="num'+(ehSaldo?' melhor':'')+'">'+fmtNum(i.saldoPelotas)+(ehSaldo?'<span class="pill">maior saldo</span>':'')+'</td>'+
+        '<td class="nowrap">'+fmtData(i.vigenciaFim)+'<div style="margin-top:3px"><span class="tag '+s.cls+'">'+s.txt+'</span></div></td>'+
+      '</tr>';
+    });
+    corpo += '</tbody></table></div><p class="legenda">Destaques calculados entre as atas vigentes. Linhas em vermelho já estão vencidas e não permitem novos empenhos.</p>';
+  }
+  $("modalBody").innerHTML = corpo;
+  $("overlay").classList.add("aberto");
+}
+function fecharModal(){ $("overlay").classList.remove("aberto"); ajudaEsconder_(); }
+
+/* =========================================================================
+   BUSCA EM LOTE
+   ========================================================================= */
+function executarLote(){
+  var linhas = $("lote").value.split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
+  if(!linhas.length){
+    $("areaLote").innerHTML = '<div class="estado"><h3>Nada para analisar</h3><p>Cole ao menos uma linha na caixa acima.</p></div>';
+    return;
+  }
+  $("areaLote").innerHTML = '<div class="estado"><div class="spinner"></div>Analisando '+fmtNum(linhas.length)+' linhas…</div>';
+
+  analisarLote(linhas).then(function(res){
+    estadoLote.linhas = res || [];
+    renderLote();
+  }).catch(function(err){
+    $("areaLote").innerHTML = '<div class="estado erro"><h3>Falha ao analisar a lista</h3>'+
+      '<p>Confira o conteúdo colado e tente novamente.</p>'+
+      '<p style="font-size:12px;color:#5b6672">Detalhe técnico: '+esc(err && err.message ? err.message : err)+'</p></div>';
+  });
+}
+var ROTULO_MATCH = {
+  codigo:{txt:"Código exato", cls:"tag-cod"},
+  forte:{txt:"Texto forte", cls:"tag-forte"},
+  parcial:{txt:"Texto parcial", cls:"tag-parcial"},
+  nenhum:{txt:"Não encontrado", cls:"tag-nao"}
+};
+var CAP_LOTE = 10; // máx. de atas exibidas por linha (o resto sai no CSV)
+function renderLote(){
+  var res = estadoLote.linhas;
+  var achados = res.filter(function(r){ return r.itens && r.itens.length; }).length;
+  var totalMatches = res.reduce(function(s, r){ return s + (r.itens ? r.itens.length : 0); }, 0);
+
+  var html = '<p class="contador"><strong>'+fmtNum(achados)+'</strong> de '+fmtNum(res.length)+
+             ' linhas com correspondência · '+fmtNum(totalMatches)+' ata(s) listada(s)</p>'+
+    '<div class="tabela-wrap"><table><thead><tr>'+
+    '<th>Linha</th><th>Texto informado</th><th>Match</th><th>Nº item</th><th>Descrição</th>'+
+    '<th>PDM</th><th>Ata</th><th>Vigência</th><th class="num">Saldo Pelotas</th>'+
+    '<th class="num">Valor unitário</th><th>Fornecedor</th></tr></thead><tbody>';
+
+  res.forEach(function(r){
+    var m = ROTULO_MATCH[r.match];
+    if(!r.itens || !r.itens.length){
+      html += '<tr class="item"><td class="num">'+r.linha+'</td><td class="desc">'+esc(r.texto)+'</td>'+
+        '<td><span class="tag '+m.cls+'">'+m.txt+'</span></td>'+
+        '<td colspan="8" style="color:#5b6672">Nenhuma ata com item equivalente.</td></tr>';
+      return;
+    }
+    r.itens.slice(0, CAP_LOTE).forEach(function(it, k){
+      var s = situacao(it.diffDias), primeira = k === 0;
+      html += '<tr class="item '+classeLinha(it.diffDias)+'">'+
+        '<td class="num">'+(primeira ? r.linha : '')+'</td>'+
+        '<td class="desc">'+(primeira ? esc(r.texto) : '<span style="color:#9aa4b0">↳</span>')+'</td>'+
+        '<td>'+(primeira ? '<span class="tag '+m.cls+'">'+m.txt+'</span>' : '')+'</td>'+
+        '<td class="num">'+it.numeroItem+'</td>'+
+        '<td class="desc"><b>'+esc(it.descricao)+'</b><div class="cod">CATMAT '+esc(it.codItem)+'</div></td>'+
+        '<td>'+esc(it.pdm)+'</td>'+
+        '<td class="nowrap">'+esc(it.ata)+'<div><a href="'+esc(it.linkPncp)+'" target="_blank" rel="noopener">ver no PNCP</a></div></td>'+
+        '<td class="nowrap">'+fmtData(it.vigenciaFim)+'<div style="margin-top:3px"><span class="tag '+s.cls+'">'+s.txt+'</span></div></td>'+
+        '<td class="num">'+fmtNum(it.saldoPelotas)+'</td>'+
+        '<td class="num">'+fmtMoeda(it.valorUnitario)+'</td>'+
+        '<td>'+esc(it.fornecedor)+'</td></tr>';
+    });
+    if(r.itens.length > CAP_LOTE){
+      html += '<tr class="item"><td></td><td colspan="10" style="color:#5b6672">+'+
+        (r.itens.length - CAP_LOTE)+' outra(s) ata(s) — use Exportar CSV para ver todas.</td></tr>';
+    }
+  });
+  html += '</tbody></table></div>';
+  $("areaLote").innerHTML = html;
+}
+
+/* =========================================================================
+   EXPORTAÇÃO
+   ========================================================================= */
+var COLS_ITEM = [
+  ["Nº item", function(i){ return i.numeroItem; }],
+  ["Cód CATMAT", function(i){ return i.codItem; }],
+  ["Descrição", function(i){ return i.descricao; }],
+  ["PDM", function(i){ return i.pdm; }],
+  ["Tipo", function(i){ return i.tipo; }],
+  ["Ata", function(i){ return i.ata; }],
+  ["Link PNCP", function(i){ return i.linkPncp; }],
+  ["Compra", function(i){ return i.compra; }],
+  ["Vigência início", function(i){ return fmtData(i.vigenciaInicio); }],
+  ["Vigência fim", function(i){ return fmtData(i.vigenciaFim); }],
+  ["Situação", function(i){ return situacao(i.diffDias).txt; }],
+  ["Dias até vencer", function(i){ return i.diffDias; }],
+  ["Fornecedor", function(i){ return i.fornecedor; }],
+  ["CNPJ", function(i){ return i.cnpj; }],
+  ["Valor unitário", function(i){ return String(i.valorUnitario).replace(".",","); }],
+  ["Qtd registrada Pelotas", function(i){ return i.qtdRegistradaPelotas; }],
+  ["Qtd empenhada Pelotas", function(i){ return i.qtdEmpenhadaPelotas; }],
+  ["Saldo Pelotas", function(i){ return i.saldoPelotas; }],
+  ["Saldo total da ata", function(i){ return i.saldoTotalAta; }]
+];
+function celCsv(v){
+  var s = (v === null || v === undefined) ? "" : String(v);
+  return /[";\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s;
+}
+function itensVisiveis(){
+  return estado.mostrarVencidos ? estado.resultados
+    : estado.resultados.filter(function(i){ return i.diffDias >= 0; });
+}
+function tabelaTexto(itens, cabExtra, extraFn){
+  var linhas = [];
+  linhas.push((cabExtra||[]).concat(COLS_ITEM.map(function(c){ return c[0]; })).join(";"));
+  itens.forEach(function(o){
+    var it = extraFn ? o.item : o;
+    var pre = extraFn ? extraFn(o) : [];
+    if(!it){ linhas.push(pre.concat(["","","(não encontrado)"]).map(celCsv).join(";")); return; }
+    linhas.push(pre.concat(COLS_ITEM.map(function(c){ return c[1](it); })).map(celCsv).join(";"));
+  });
+  return linhas.join("\n");
+}
+function baixarCsv(texto, nome){
+  var blob = new Blob(["\ufeff"+texto], {type:"text/csv;charset=utf-8;"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = nome;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 1200);
+}
+function exportarCsvResultados(){
+  var itens = itensVisiveis();
+  if(!itens.length){ avisar($("btnCsv"), "Nada a exportar"); return; }
+  baixarCsv(tabelaTexto(itens), "atas-pelotas-resultados.csv");
+  avisar($("btnCsv"), "CSV gerado");
+}
+// Achata o resultado do lote em uma linha por correspondência (o CSV/cópia trazem TODAS as atas,
+// mesmo as que a tabela corta no teto de exibição).
+function flatLote(){
+  var out = [];
+  estadoLote.linhas.forEach(function(r){
+    if(!r.itens || !r.itens.length){ out.push({linha:r.linha, texto:r.texto, match:r.match, item:null}); return; }
+    r.itens.forEach(function(it){ out.push({linha:r.linha, texto:r.texto, match:r.match, item:it}); });
+  });
+  return out;
+}
+function exportarCsvLote(){
+  if(!estadoLote.linhas.length){ avisar($("btnCsvLote"), "Analise a lista primeiro"); return; }
+  var texto = tabelaTexto(flatLote(), ["Linha","Texto informado","Match"], function(r){
+    return [r.linha, r.texto, ROTULO_MATCH[r.match].txt];
+  });
+  baixarCsv(texto, "atas-pelotas-lote.csv");
+  avisar($("btnCsvLote"), "CSV gerado");
+}
+function copiarTexto(txt, botao, ok){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); avisar(botao, ok); }
+    catch(e){ avisar(botao, "Não foi possível copiar"); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ avisar(botao, ok); }, fallback);
+  } else fallback();
+}
+function copiarResultados(){
+  var itens = itensVisiveis();
+  if(!itens.length){ avisar($("btnCopiar"), "Nada a copiar"); return; }
+  copiarTexto(tabelaTexto(itens).replace(/;/g,"\t"), $("btnCopiar"), "Copiado!");
+}
+function copiarLote(){
+  if(!estadoLote.linhas.length){ avisar($("btnCopiarLote"), "Analise a lista primeiro"); return; }
+  var texto = tabelaTexto(flatLote(), ["Linha","Texto informado","Match"], function(r){
+    return [r.linha, r.texto, ROTULO_MATCH[r.match].txt];
+  });
+  copiarTexto(texto.replace(/;/g,"\t"), $("btnCopiarLote"), "Copiado!");
+}
+function avisar(botao, msg){
+  if(!botao) return;
+  if(!botao.dataset.orig) botao.dataset.orig = botao.textContent;
+  botao.textContent = msg;
+  clearTimeout(botao._t);
+  botao._t = setTimeout(function(){ botao.textContent = botao.dataset.orig; }, 1800);
+}
+
+/* =========================================================================
+   NAVEGAÇÃO ENTRE ABAS
+   ========================================================================= */
+function mostrarAba(nome){
+  if(['painel','radar','guia'].indexOf(nome) === -1) nome = 'consulta';
+  $("viewConsulta").hidden = nome !== 'consulta';
+  $("viewPainel").hidden   = nome !== 'painel';
+  $("viewRadar").hidden    = nome !== 'radar';
+  $("viewGuia").hidden     = nome !== 'guia';
+  $("abaConsulta").classList.toggle('ativa', nome === 'consulta');
+  $("abaPainel").classList.toggle('ativa', nome === 'painel');
+  $("abaRadar").classList.toggle('ativa', nome === 'radar');
+  $("abaGuia").classList.toggle('ativa', nome === 'guia');
+  if(nome === 'radar') carregarRadar();
+  ajudaEsconder_();
+}
+
+function onCadAreaChange(){
+  $("cadNovaWrap").hidden = $("cadArea").value !== '__nova__';
+}
+
+function atualizarCadBar(){
+  var n = Object.keys(estadoPainel.sel).length;
+  $("cadBar").hidden = n === 0;
+  $("cadSel").textContent = n + (n===1 ? ' ata selecionada' : ' atas selecionadas');
+}
+
+function mostrarCadMsg(txt, ok){
+  var m = $("cadMsg"); m.hidden = false; m.textContent = txt;
+  m.className = 'cad-msg ' + (ok ? 'ok' : 'erro');
+}
+
+function salvarControle(){
+  var sel = Object.keys(estadoPainel.sel);
+  if(!sel.length){ mostrarCadMsg('Selecione ao menos uma ata (caixa à esquerda).', false); return; }
+
+  var areaVal = $("cadArea").value, area, areaEmail = '';
+  if(areaVal === '__nova__'){
+    area = $("cadNovaNome").value.trim();
+    areaEmail = $("cadNovaEmail").value.trim();
+    if(!area){ mostrarCadMsg('Digite o nome da nova área.', false); return; }
+  } else {
+    area = areaVal;
+    if(!area){ mostrarCadMsg('Escolha uma área no menu (ou crie uma nova).', false); return; }
+  }
+  if(!_pinGestao){ mostrarCadMsg('Sessão sem PIN — reentre na aba Gestão.', false); return; }
+
+  // sel são os numeroAta (chave estável); enviados verbatim (mesma chave do backend).
+  var lista = sel.map(function(num){ return { numeroAta: num, area: area, areaEmail: areaEmail }; });
+
+  var btn = $("cadSalvar");
+  btn.disabled = true; btn.textContent = 'Salvando…';
+  google.script.run
+    .withSuccessHandler(function(res){
+      btn.disabled = false; btn.textContent = 'Salvar cadastro';
+      res = res || {};
+      if(res.ok){
+        mostrarCadMsg(esc(res.msg || 'Cadastrado.') + ' Atualizando…', true);
+        recarregarPainel();   // re-busca os dados e limpa a seleção
+      } else {
+        mostrarCadMsg(res.msg || 'Não foi possível salvar.', false);
+      }
+    })
+    .withFailureHandler(function(err){
+      btn.disabled = false; btn.textContent = 'Salvar cadastro';
+      mostrarCadMsg('Erro ao salvar: '+(err && err.message ? err.message : err), false);
+    })
+    .salvarCadastrosSite(_pinGestao, lista);
+}
+
+/* =========================================================================
+   PAINEL DE GESTÃO (PIN) — dados completos das atas
+   Backend em Site_Gestao.js (outro chat): getPainelGestao(pin) → { ok, msg?, atas:[...] }.
+   O front é tolerante ao formato de e-mails (array OU string) e de fornecedor
+   (array 'fornecedores' OU objeto único 'fornecedor').
+   ========================================================================= */
+var estadoPainel = { atas:[], sel:{} };
+
+function painelMsg_(txt, ok){
+  var m = $("painelMsg"); m.hidden = false; m.textContent = txt;
+  m.className = 'cad-msg ' + (ok ? 'ok' : 'erro');
+}
+function pArr_(x){ return Array.isArray(x) ? x : (x ? [x] : []); }
+function pEmails_(a){
+  if(Array.isArray(a.emails)) return a.emails.filter(Boolean);
+  var s = a.emails || a.email || '';
+  return String(s).split(/[;,]/).map(function(x){ return x.trim(); }).filter(Boolean);
+}
+function pForns_(a){
+  var f = a.fornecedores != null ? pArr_(a.fornecedores) : pArr_(a.fornecedor);
+  return f.map(function(x){
+    return { razao:x.razao||x.razaoSocial||'', cnpj:x.cnpj||x.ni||'', email:x.email||'', telefone:x.telefone||x.tel||'' };
+  });
+}
+function pRot_(a){ var r = String(a.numero||''); if(a.ano && r.indexOf('/')===-1) r += '/'+a.ano; return r; }
+
+// Célula única "Fornecedor" (razão social + CNPJ + contato) do painel de Gestão — mesmo padrão
+// visual de fornecedorCell_ (Alerta_Vencimento.js): razão em negrito, CNPJ/contato em cinza
+// pequeno abaixo. Um bloco por fornecedor, separado por linha em branco.
+function pFornecedorCell_(a){
+  var forns = pForns_(a);
+  if(!forns.length) return '—';
+  return forns.map(function(f){
+    var nome = '<b>' + esc(f.razao || f.cnpj || '—') + '</b>';
+    var linhas = [];
+    if(f.cnpj) linhas.push('<span style="font-size:12px;color:#777">' + esc(f.cnpj) + '</span>');
+    var contato = [f.email, f.telefone].filter(Boolean).map(esc).join(' · ');
+    if(contato) linhas.push('<span style="font-size:12px;color:#555">' + contato + '</span>');
+    return nome + (linhas.length ? '<br>' + linhas.join('<br>') : '');
+  }).join('<br><br>');
+}
+
+function entrarPainel(){
+  var pin = $("painelPin").value;
+  if(!pin){ painelMsg_('Informe o PIN.', false); return; }
+  if(!(typeof google !== "undefined" && google.script && google.script.run)){
+    painelMsg_('Nesta versão de teste, a Gestão e o Radar ainda abrem só no site antigo.', false); return;
+  }
+  var btn = $("painelEntrar"); btn.disabled = true; btn.textContent = 'Entrando…';
+  google.script.run
+    .withSuccessHandler(function(res){
+      btn.disabled = false; btn.textContent = 'Entrar';
+      res = res || {};
+      if(res.ok){
+        estadoPainel.atas = res.atas || [];
+        estadoPainel.sel = {};
+        $("painelMsg").hidden = true; $("painelPin").value = '';
+        $("painelGate").hidden = true; $("painelConteudo").hidden = false;
+        _pinGestao = pin;   // libera também a aba Atas Participante (mesmo PIN, validado no servidor)
+        renderPainel();
+      } else {
+        painelMsg_(res.msg || 'PIN incorreto.', false);
+      }
+    })
+    .withFailureHandler(function(err){
+      btn.disabled = false; btn.textContent = 'Entrar';
+      painelMsg_('Erro: '+(err && err.message ? err.message : err), false);
+    })
+    .getPainelGestao(pin);
+}
+
+function painelSemArea_(a){ return !(a.area && String(a.area).trim()); }
+function renderPainel(){
+  var termo = normalizar($("painelBusca").value || '');
+  var soSem = $("painelSoSemArea").checked;
+  var lista = estadoPainel.atas.filter(function(a){
+    if(soSem && !painelSemArea_(a)) return false;
+    if(!termo) return true;
+    var forns = pForns_(a).map(function(f){ return f.razao+' '+f.cnpj+' '+f.email+' '+f.telefone; }).join(' ');
+    var hay = normalizar([pRot_(a), a.objeto, a.area, pEmails_(a).join(' '), forns, a.processo, a.obs].join(' '));
+    return hay.indexOf(termo) !== -1;
+  });
+  lista.sort(function(a,b){ return (painelSemArea_(a)?0:1) - (painelSemArea_(b)?0:1); }); // sem área primeiro
+
+  var totalSem = estadoPainel.atas.filter(painelSemArea_).length;
+  $("painelResumo").textContent = lista.length + ' de ' + estadoPainel.atas.length + ' atas' +
+    (totalSem ? ' · ' + totalSem + ' sem área' : '');
+
+  // Dropdown de área: áreas já existentes (distintas) + opção "nova". Preserva a escolha atual.
+  var areas = {};
+  estadoPainel.atas.forEach(function(a){ var v=(a.area||'').trim(); if(v) areas[v]=1; });
+  var cadArea = $("cadArea"), atual = cadArea.value;
+  cadArea.innerHTML = '<option value="">— escolher área —</option>' +
+    Object.keys(areas).sort().map(function(a){ return '<option value="'+esc(a)+'">'+esc(a)+'</option>'; }).join('') +
+    '<option value="__nova__">➕ Nova área…</option>';
+  if(atual) cadArea.value = atual;
+  onCadAreaChange();
+
+  if(!lista.length){ $("painelTabela").innerHTML = '<div class="estado"><h3>Nada encontrado</h3></div>'; atualizarCadBar(); ajudaEsconder_(); return; }
+
+  var h = '<div class="tabela-wrap"><table style="min-width:1120px"><thead><tr>'+
+    '<th style="width:34px" tabindex="0" data-ajuda="Marque várias atas aqui para aplicar a mesma área requisitante a todas de uma vez, no formulário que aparece embaixo da tabela."></th><th>Ata</th><th>Nº Pregão</th><th>Descrição / objeto</th><th>Vigência</th><th>Área</th><th>E-mails (alerta)</th>'+
+    '<th>Fornecedor</th><th>Nº Processo</th><th>Alertar</th><th>Obs.</th>'+
+    '</tr></thead><tbody>';
+  lista.forEach(function(a){
+    var num = pRot_(a), sem = painelSemArea_(a);
+    var proc = a.processo
+      ? ((a.linkProcesso && String(a.linkProcesso).indexOf('http')===0)
+          ? '<a href="'+esc(a.linkProcesso)+'" target="_blank" rel="noopener">'+esc(a.processo)+'</a>' : esc(a.processo))
+      : '—';
+    h += '<tr class="item'+(sem?' r-45':'')+'">'+
+      '<td class="num"><input type="checkbox" data-num="'+esc(num)+'"'+(estadoPainel.sel[num]?' checked':'')+'></td>'+
+      '<td class="nowrap"><b>'+esc(num)+'</b>'+
+        '<div><button class="btn-linha" type="button" data-edit="'+esc(num)+'">✏️ Editar área/contato</button></div></td>'+
+      '<td class="nowrap">'+esc(a.numeroCompra||'—')+'</td>'+
+      '<td class="desc">'+esc(a.objeto||'')+'</td>'+
+      '<td class="nowrap">'+esc(a.vigencia||'—')+'</td>'+
+      '<td>'+(sem ? '<b style="color:#7a2b12">— sem área —</b>' : esc(a.area))+'</td>'+
+      '<td>'+(pEmails_(a).map(esc).join('<br>') || '—')+'</td>'+
+      '<td>'+pFornecedorCell_(a)+'</td>'+
+      '<td class="nowrap">'+proc+'</td>'+
+      '<td class="num">'+(a.alertar===false ? 'Não' : 'Sim')+'</td>'+
+      '<td>'+esc(a.obs||'')+'</td>'+
+      '</tr>';
+  });
+  $("painelTabela").innerHTML = h + '</tbody></table></div>';
+  $("painelTabela").insertAdjacentHTML('beforeend', '<div class="fade-scroll" id="painelFade"></div>');
+  configurarIndicadorScroll_();
+
+  $("painelTabela").querySelectorAll('input[data-num]').forEach(function(cb){
+    cb.onchange = function(){
+      var num = this.getAttribute('data-num');
+      if(this.checked) estadoPainel.sel[num] = true; else delete estadoPainel.sel[num];
+      atualizarCadBar();
+    };
+  });
+  $("painelTabela").querySelectorAll('[data-edit]').forEach(function(b){
+    b.onclick = function(){ abrirEditorAta(this.getAttribute('data-edit')); };
+  });
+  atualizarCadBar();
+  ajudaEsconder_();
+}
+
+// Mostra/esconde a sombra na borda direita da tabela do painel conforme houver mais
+// conteúdo pra rolar (compara scrollLeft/scrollWidth/clientWidth) — funciona em qualquer
+// navegador, sem depender de CSS scroll-state queries (suporte limitado hoje).
+function configurarIndicadorScroll_(){
+  var wrap = $("painelTabela").querySelector('.tabela-wrap');
+  var fade = $("painelFade");
+  if(!wrap || !fade) return;
+  function atualizar(){
+    var temMais = (wrap.scrollWidth - wrap.clientWidth - wrap.scrollLeft) > 2;
+    fade.classList.toggle('visivel', temMais);
+  }
+  wrap.addEventListener('scroll', atualizar);
+  window.addEventListener('resize', atualizar);
+  atualizar();
+}
+
+// Editor por ATA (modal): área + contato REAL do fornecedor (substitui a pista nos e-mails).
+// Usa salvarCadastrosSite, que grava contato junto da área — por isso a área é obrigatória aqui.
+function abrirEditorAta(num){
+  var a = null;
+  estadoPainel.atas.forEach(function(x){ if(pRot_(x) === num) a = x; });
+  if(!a) return;
+  var f = pForns_(a)[0] || {};
+  $("modalTitulo").textContent = 'Editar ata ' + num;
+  $("modalSub").textContent = a.objeto || '';
+  $("modalBody").innerHTML =
+    '<div class="form-grid" style="grid-template-columns:1fr">'+
+    '<div class="campo"><label for="edArea">Área requisitante</label>'+
+      '<input type="text" id="edArea" value="'+esc(a.area||'')+'" placeholder="setor que requisitou o item"></div>'+
+    '<div class="campo"><label for="edFEmail">E-mail do fornecedor</label>'+
+      '<input type="text" id="edFEmail" value="'+esc(f.email||'')+'" placeholder="contato oficial (do documento do processo)"></div>'+
+    '<div class="campo"><label for="edFTel">Telefone do fornecedor</label>'+
+      '<input type="text" id="edFTel" value="'+esc(f.telefone||'')+'" placeholder="(00) 00000-0000"></div>'+
+    '<div class="campo"><label for="edAlertar" tabindex="0" data-ajuda="'+esc(TXT_AJUDA_ALERTAR)+'">Alertar?</label>'+
+      '<select id="edAlertar"><option value="S"'+(a.alertar===false?'':' selected')+'>Sim</option>'+
+      '<option value="N"'+(a.alertar===false?' selected':'')+'>Não</option></select></div>'+
+    '<div class="campo"><label for="edObs" tabindex="0" data-ajuda="'+esc(TXT_AJUDA_OBS)+'">Observações</label>'+
+      '<textarea id="edObs" rows="3" placeholder="observações internas sobre a ata">'+esc(a.obs||'')+'</textarea></div>'+
+    '</div>'+
+    '<div class="acoes-form" style="margin-top:14px"><button class="btn" id="edSalvar" type="button">Salvar</button></div>'+
+    '<p class="cad-msg" id="edMsg" hidden></p>'+
+    '<p class="legenda">A <b>área</b> é obrigatória para salvar (o cadastro grava o contato junto da área). '+
+      'O contato informado aqui é o oficial e substitui a “pista” da Receita nos e-mails de alerta.</p>';
+  $("edSalvar").onclick = function(){ salvarEditorAta(num); };
+  $("overlay").classList.add('aberto');
+  ajudaEsconder_();
+}
+function salvarEditorAta(num){
+  var m = $("edMsg");
+  function erro(t){ m.hidden = false; m.className = 'cad-msg erro'; m.textContent = t; }
+  var area = $("edArea").value.trim();
+  if(!area){ erro('Informe a área (obrigatória para salvar).'); return; }
+  if(!_pinGestao){ erro('Sessão sem PIN — reentre na aba Gestão.'); return; }
+  var lista = [{ numeroAta:num, area:area, fEmail:$("edFEmail").value.trim(), fTel:$("edFTel").value.trim(),
+    alertar:($("edAlertar").value === 'S'), obs:$("edObs").value.trim() }];
+  var btn = $("edSalvar"); btn.disabled = true; btn.textContent = 'Salvando…';
+  google.script.run
+    .withSuccessHandler(function(res){
+      btn.disabled = false; btn.textContent = 'Salvar'; res = res || {};
+      if(res.ok){ fecharModal(); recarregarPainel(); }
+      else erro(res.msg || 'Não foi possível salvar.');
+    })
+    .withFailureHandler(function(e){ btn.disabled = false; btn.textContent = 'Salvar'; erro('Erro: '+e.message); })
+    .salvarCadastrosSite(_pinGestao, lista);
+}
+
+function recarregarPainel(){
+  if(!_pinGestao) return;
+  $("painelTabela").innerHTML = '<div class="estado"><div class="spinner"></div>Atualizando…</div>';
+  google.script.run
+    .withSuccessHandler(function(res){
+      res = res || {};
+      if(res.ok){ estadoPainel.atas = res.atas || []; estadoPainel.sel = {}; renderPainel(); }
+      else mostrarCadMsg(res.msg || 'Falha ao atualizar.', false);
+    })
+    .withFailureHandler(function(err){ mostrarCadMsg('Erro ao atualizar: '+(err && err.message ? err.message : err), false); })
+    .getPainelGestao(_pinGestao);
+}
+
+function exportarPainelCsv(){
+  if(!estadoPainel.atas.length){ avisar($("painelCsv"), 'Sem dados'); return; }
+  var cols = ['Ata','Nº Pregão','Objeto','Vigência','Área','E-mails (alerta)','Fornecedor','CNPJ',
+              'E-mail (pista)','Telefone (pista)','Nº Processo','Link Processo','Alertar','Observações'];
+  var linhas = [cols.join(';')];
+  estadoPainel.atas.forEach(function(a){
+    var f = pForns_(a)[0] || {};
+    linhas.push([pRot_(a), a.numeroCompra||'', a.objeto||'', a.vigencia||'', a.area||'', pEmails_(a).join(' | '),
+      f.razao||'', f.cnpj||'', f.email||'', f.telefone||'', a.processo||'', a.linkProcesso||'',
+      (a.alertar===false ? 'Não' : 'Sim'), a.obs||''].map(celCsv).join(';'));
+  });
+  baixarCsv(linhas.join('\n'), 'painel-atas-pelotas.csv');
+  avisar($("painelCsv"), 'CSV gerado');
+}
+
+/* =========================================================================
+   RADAR DE PREGÕES ADERIDOS (participante) — dentro do Painel de gestão
+   Backend em Site_Radar.js (outro chat): getRadarSite(pin) e cadastrarPregaoRadarSite(pin, dados).
+   Usa os helpers esc()/$() já existentes.
+   ========================================================================= */
+// _pinGestao é compartilhado com o Painel de gestão (mesmo PIN; validado no servidor a cada chamada).
+var _pinGestao = '';
+function carregarRadar(){
+  if(_pinGestao){ desbloquearRadar_(); radarCarregar(); }
+  else { $("radarGate").hidden = false; $("radarConteudo").hidden = true; }
+}
+function desbloquearRadar_(){ $("radarGate").hidden = true; $("radarConteudo").hidden = false; }
+
+function radarGateMsg_(t, ok){ var m=$("radarGateMsg"); m.hidden=false; m.textContent=t; m.className='cad-msg '+(ok?'ok':'erro'); }
+function radarEntrar(){
+  var pin = $("radarPinInput").value;
+  if(!pin){ radarGateMsg_('Informe o PIN.', false); return; }
+  if(!(typeof google !== "undefined" && google.script && google.script.run)){
+    radarGateMsg_('Nesta versão de teste, a Gestão e o Radar ainda abrem só no site antigo.', false); return;
+  }
+  var btn = $("radarEntrarBtn"); btn.disabled = true; btn.textContent = 'Entrando…';
+  google.script.run.withSuccessHandler(function(res){
+    btn.disabled = false; btn.textContent = 'Entrar';
+    if(res && res.ok){
+      _pinGestao = pin; $("radarPinInput").value = ''; $("radarGateMsg").hidden = true;
+      desbloquearRadar_(); radarRender(res.itens || []);
+    } else radarGateMsg_((res && res.erro) || 'PIN incorreto.', false);
+  }).withFailureHandler(function(e){ btn.disabled = false; btn.textContent = 'Entrar'; radarGateMsg_('Erro: '+e.message, false); })
+   .getRadarSite(pin);
+}
+
+function radarMsg(t, ok){ var m=$("radMsg"); if(!m) return; m.hidden=false; m.textContent=t;
+  m.style.color = ok ? '#1F5D4C' : '#A8432F'; }
+function radarCarregar(){
+  if(!_pinGestao){ carregarRadar(); return; }
+  $("radTabela").innerHTML = '<div class="estado"><div class="spinner"></div>Carregando radar…</div>';
+  google.script.run.withSuccessHandler(function(res){
+    if(!res || !res.ok){ $("radTabela").innerHTML=''; radarMsg((res&&res.erro)||'Falha ao carregar.', false); return; }
+    radarRender(res.itens || []);
+  }).withFailureHandler(function(e){ $("radTabela").innerHTML=''; radarMsg('Erro: '+e.message, false); })
+   .getRadarSite(_pinGestao);
+}
+// Formata a vigência (o backend pode devolver Date, ISO ou já BR) em dd/MM/yyyy.
+function radarFmtVig_(v){
+  if(v == null || v === '') return '—';
+  if(v instanceof Date) return isNaN(v.getTime()) ? '—' : radarBR_(v);
+  var s = String(v);
+  var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/); if(m) return m[3]+'/'+m[2]+'/'+m[1];
+  if(/^\d{2}\/\d{2}\/\d{4}/.test(s)) return s.slice(0,10);
+  var d = new Date(s); return isNaN(d.getTime()) ? s : radarBR_(d);
+}
+function radarBR_(d){ return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear(); }
+function radarRender(itens){
+  if(!itens.length){ $("radTabela").innerHTML='<p class="estado">Nenhum pregão cadastrado ainda.</p>'; return; }
+  // Uma linha = 1 ITEM (cota/saldo próprios do item; nunca somar cota entre itens diferentes).
+  var h = '<div class="tabela-wrap"><table style="min-width:1080px"><thead><tr>'+
+    '<th>UASG ger.</th><th>Pregão</th><th>Situação</th><th>Ata</th><th class="num">Item</th><th>Descrição</th><th>Vigência</th>'+
+    '<th class="num">Cota</th><th class="num">Empenh.</th><th class="num">Saldo</th><th>Área</th></tr></thead><tbody>';
+  itens.forEach(function(x){
+    h += '<tr class="item"><td class="nowrap">'+esc(x.uasgGer)+'</td><td class="nowrap">'+esc(x.pregao)+'</td>'+
+      '<td class="nowrap">'+esc(x.situacao)+'</td><td class="nowrap">'+esc(x.ata)+'</td>'+
+      '<td class="num">'+esc(x.numItem)+'</td><td class="desc">'+esc(x.descricao)+'</td>'+
+      '<td class="nowrap">'+esc(radarFmtVig_(x.vigenciaFim))+(x.vig?(' <small>('+esc(x.vig)+')</small>'):'')+'</td>'+
+      '<td class="num">'+esc(x.cota)+'</td><td class="num">'+esc(x.empenhado)+'</td><td class="num">'+esc(x.saldo)+'</td>'+
+      '<td>'+esc(x.area)+'</td></tr>';
+    if(x.detalhe){
+      h += '<tr class="radar-detalhe"><td colspan="11">⚠ '+esc(x.detalhe)+'</td></tr>';
+    }
+  });
+  $("radTabela").innerHTML = h + '</tbody></table></div>';
+}
+function radarCadastrar(){
+  var dados = { orgao:$("radOrgao").value, uasgGer:$("radUasg").value, numCompra:$("radCompra").value,
+    ano:$("radAno").value, area:$("radArea").value, emails:$("radEmails").value };
+  if(!dados.uasgGer || !dados.numCompra || !dados.ano){ radarMsg('Preencha UASG, nº da compra e ano.', false); return; }
+  radarMsg('Consultando a base oficial…', true);
+  google.script.run.withSuccessHandler(function(res){
+    if(!res || !res.ok){ radarMsg((res&&res.erro)||'Falha no cadastro.', false); return; }
+    radarMsg('Cadastrado. Situação: '+(res.situacaoResumo || ''), true);
+    ['radUasg','radCompra','radAno','radArea','radEmails','radOrgao'].forEach(function(id){ $(id).value=''; });
+    radarCarregar();
+  }).withFailureHandler(function(e){ radarMsg('Erro: '+e.message, false); })
+   .cadastrarPregaoRadarSite(_pinGestao, dados);
+}
+
+/* =========================================================================
+   ARRANQUE
+   >>> Dados reais vêm do servidor (Apps Script) via getDadosConsulta().
+   Se aberto localmente (sem Apps Script), cai no fallback e usa os dados de exemplo.
+   ========================================================================= */
+function _arrancar(){ iniciar(); executarBusca(); }
+
+var API_CONSULTA_ = "https://script.google.com/macros/s/AKfycbznxkKU5iIJ4rYriEeyDn8TBiaV-pd2VjTc8Fp0dRO3MbZzsygbttGKkw3bvKLlXSfD/exec?api=consulta";
+fetch(API_CONSULTA_).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function(dados){
+      ITENS = (dados && dados.itens) ? dados.itens : [];
+      if (dados && dados.ultimaAtualizacao) {
+        ULTIMA_ATUALIZACAO = new Date(dados.ultimaAtualizacao + "T00:00:00");
+      }
+      _arrancar();
+    })
+    .catch(function(err){
+      document.body.insertAdjacentHTML("afterbegin",
+        '<div style="padding:14px;background:#fee2e2;color:#991b1b;font-family:Arial,sans-serif">' +
+        'Não foi possível carregar os dados da base. Tente recarregar a página. (' +
+        (err && err.message ? esc(err.message) : "erro") + ')</div>');
+    });
+</script>
+</body>
+</html>
