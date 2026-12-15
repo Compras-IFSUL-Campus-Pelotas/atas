@@ -442,7 +442,8 @@ window.google = { script: { run: (function criarRun(ok, falha){
 
   <!-- ===== Busca ===== -->
   <section class="card">
-    <h2 class="sec-title"><span data-ajuda="Aqui você procura os itens registrados nas atas do câmpus. Pode buscar pelo nome do item, pelo código CATMAT ou pelo número da ata. Nos resultados, &quot;vigência&quot; é o período em que a ata ainda vale — atas vencidas não podem mais ser usadas para novas compras. &quot;Saldo Pelotas&quot; é a quantidade daquele item que o câmpus Pelotas ainda pode comprar dessa ata (o que sobrou depois do que já foi empenhado)." data-ajuda-lado="dir">Buscar itens</span> <small>Consulte por descrição, código CATMAT ou número da ata</small></h2>
+    <h2 class="sec-title"><span data-ajuda="Aqui você procura os itens registrados nas atas do câmpus. Pode buscar pelo nome do item, pelo código CATMAT ou pelo número da ata. Nos resultados, &quot;vigência&quot; é o período em que a ata ainda vale — atas vencidas não podem mais ser usadas para novas compras. &quot;Qtd. registrada&quot; é a cota do câmpus Pelotas na ata. Não é o saldo: o que já foi empenhado não está descontado." data-ajuda-lado="dir">Buscar itens</span> <small>Consulte por descrição, código CATMAT ou número da ata</small></h2>
+    <div class="aviso"><strong>A quantidade mostrada não é o saldo.</strong> É a quantidade registrada para o Câmpus Pelotas: o que já foi empenhado não está descontado. Antes de comprar, confirme o saldo no <a href="https://contratos.comprasnet.gov.br" target="_blank" rel="noopener">Contratos.gov.br</a>.</div>
 
     <div class="grid-busca">
       <div class="campo">
@@ -461,7 +462,7 @@ window.google = { script: { run: (function criarRun(ok, falha){
         <label for="ordem">Ordenar por</label>
         <select id="ordem">
           <option value="vencimento">Vencimento (mais próximo)</option>
-          <option value="saldo">Maior saldo Pelotas</option>
+          <option value="registrada">Maior quantidade registrada</option>
           <option value="preco">Menor preço</option>
           <option value="descricao">Descrição A-Z</option>
         </select>
@@ -865,7 +866,7 @@ var ITENS = BASE_EXEMPLO.map(function(o, i){
    Substituir o corpo por google.script.run.withSuccessHandler(...).buscarItens(params).
    Contrato: recebe params, devolve Promise de array de itens no modelo de dados.
    params = { modo:"termo"|"catmat"|"ata", termo, venc:""|"30"|"45"|"60"|"90",
-              pdm, fornecedor, ordem:"vencimento"|"saldo"|"preco"|"descricao" }
+              pdm, fornecedor, ordem:"vencimento"|"registrada"|"preco"|"descricao" }
    ------------------------------------------------------------------------- */
 /* Compara termo de busca de "Nº da Ata" contra o valor real da ata (ex.: "00054/2025").
    1) tenta substring literal (comportamento já existente, não regride nada).
@@ -1014,7 +1015,7 @@ function casaPalavra(p, alvo){
 }
 function ordenar(arr, ordem){
   var a = arr.slice();
-  if(ordem === "saldo")      a.sort(function(x,y){ return y.saldoPelotas - x.saldoPelotas; });
+  if(ordem === "registrada") a.sort(function(x,y){ return y.qtdRegistradaPelotas - x.qtdRegistradaPelotas; });
   else if(ordem === "preco") a.sort(function(x,y){ return x.valorUnitario - y.valorUnitario; });
   else if(ordem === "descricao") a.sort(function(x,y){ return x.descricao.localeCompare(y.descricao,"pt-BR"); });
   else a.sort(function(x,y){ return x.diffDias - y.diffDias; });
@@ -1405,7 +1406,7 @@ function renderResultados(){
 
   var html = '<div class="tabela-wrap"><table><thead><tr>'+
     '<th>Nº item</th><th>Descrição</th><th>PDM</th><th>Ata</th><th>Compra</th>'+
-    '<th>Vigência</th><th class="num">Saldo Pelotas</th><th class="num">Valor unitário</th>'+
+    '<th>Vigência</th><th class="num">Qtd.<br>registrada</th><th class="num">Valor unitário</th>'+
     '<th>Fornecedor</th><th>Ações</th></tr></thead><tbody>';
 
   visiveis.forEach(function(it){
@@ -1417,7 +1418,7 @@ function renderResultados(){
       '<td class="nowrap">'+esc(it.ata)+'<div><a href="'+esc(it.linkPncp)+'" target="_blank" rel="noopener">ver no PNCP</a></div></td>'+
       '<td class="nowrap">'+esc(it.compra)+'</td>'+
       '<td class="nowrap">'+fmtData(it.vigenciaFim)+'<div style="margin-top:3px"><span class="tag '+s.cls+'">'+s.txt+'</span></div></td>'+
-      '<td class="num">'+fmtNum(it.saldoPelotas)+'</td>'+
+      '<td class="num">'+fmtNum(it.qtdRegistradaPelotas)+'</td>'+
       '<td class="num">'+fmtMoeda(it.valorUnitario)+'</td>'+
       '<td>'+esc(it.fornecedor)+'</td>'+
       '<td><div class="acoes-item">'+
@@ -1432,8 +1433,6 @@ function renderResultados(){
         detItem("Vigência inicial", fmtData(it.vigenciaInicio))+
         detItem("CNPJ", it.cnpj)+
         detItem("Qtd. registrada (Pelotas)", fmtNum(it.qtdRegistradaPelotas))+
-        detItem("Qtd. empenhada (Pelotas)", fmtNum(it.qtdEmpenhadaPelotas))+
-        detItem("Saldo total da ata", fmtNum(it.saldoTotalAta))+
       '</div></div></td></tr>';
     }
   });
@@ -1471,7 +1470,7 @@ function abrirComparacao(id){
 
   var vig = lista.filter(function(i){ return i.diffDias >= 0; });
   var refPreco = (vig.length ? vig : lista).slice().sort(function(a,b){ return a.valorUnitario - b.valorUnitario; })[0];
-  var refSaldo = (vig.length ? vig : lista).slice().sort(function(a,b){ return b.saldoPelotas - a.saldoPelotas; })[0];
+  var refQtd = (vig.length ? vig : lista).slice().sort(function(a,b){ return b.qtdRegistradaPelotas - a.qtdRegistradaPelotas; })[0];
 
   $("modalSub").textContent = base.descricao + " · CATMAT " + base.codItem;
 
@@ -1482,20 +1481,20 @@ function abrirComparacao(id){
   } else {
     corpo = '<div class="tabela-wrap"><table style="min-width:760px"><thead><tr>'+
       '<th>Ata</th><th>Fornecedor</th><th class="num">Preço unit.</th>'+
-      '<th class="num">Saldo Pelotas</th><th>Vigência</th></tr></thead><tbody>';
+      '<th class="num">Qtd. registrada</th><th>Vigência</th></tr></thead><tbody>';
     lista.forEach(function(i){
       var s = situacao(i.diffDias);
       var ehPreco = refPreco && i.id === refPreco.id;
-      var ehSaldo = refSaldo && i.id === refSaldo.id;
+      var ehQtd = refQtd && i.id === refQtd.id;
       corpo += '<tr class="item '+classeLinha(i.diffDias)+'">'+
         '<td class="nowrap">'+esc(i.ata)+'<div><a href="'+esc(i.linkPncp)+'" target="_blank" rel="noopener">ver no PNCP</a></div></td>'+
         '<td>'+esc(i.fornecedor)+'</td>'+
         '<td class="num'+(ehPreco?' melhor':'')+'">'+fmtMoeda(i.valorUnitario)+(ehPreco?'<span class="pill">menor preço</span>':'')+'</td>'+
-        '<td class="num'+(ehSaldo?' melhor':'')+'">'+fmtNum(i.saldoPelotas)+(ehSaldo?'<span class="pill">maior saldo</span>':'')+'</td>'+
+        '<td class="num'+(ehQtd?' melhor':'')+'">'+fmtNum(i.qtdRegistradaPelotas)+(ehQtd?'<span class="pill">maior quantidade</span>':'')+'</td>'+
         '<td class="nowrap">'+fmtData(i.vigenciaFim)+'<div style="margin-top:3px"><span class="tag '+s.cls+'">'+s.txt+'</span></div></td>'+
       '</tr>';
     });
-    corpo += '</tbody></table></div><p class="legenda">Destaques calculados entre as atas vigentes. Linhas em vermelho já estão vencidas e não permitem novos empenhos.</p>';
+    corpo += '</tbody></table></div><p class="legenda">Destaques calculados entre as atas vigentes. A quantidade registrada não é o saldo. Linhas em vermelho já estão vencidas e não permitem novos empenhos.</p>';
   }
   $("modalBody").innerHTML = corpo;
   $("overlay").classList.add("aberto");
@@ -1538,7 +1537,7 @@ function renderLote(){
              ' linhas com correspondência · '+fmtNum(totalMatches)+' ata(s) listada(s)</p>'+
     '<div class="tabela-wrap"><table><thead><tr>'+
     '<th>Linha</th><th>Texto informado</th><th>Match</th><th>Nº item</th><th>Descrição</th>'+
-    '<th>PDM</th><th>Ata</th><th>Vigência</th><th class="num">Saldo Pelotas</th>'+
+    '<th>PDM</th><th>Ata</th><th>Vigência</th><th class="num">Qtd. registrada</th>'+
     '<th class="num">Valor unitário</th><th>Fornecedor</th></tr></thead><tbody>';
 
   res.forEach(function(r){
@@ -1560,7 +1559,7 @@ function renderLote(){
         '<td>'+esc(it.pdm)+'</td>'+
         '<td class="nowrap">'+esc(it.ata)+'<div><a href="'+esc(it.linkPncp)+'" target="_blank" rel="noopener">ver no PNCP</a></div></td>'+
         '<td class="nowrap">'+fmtData(it.vigenciaFim)+'<div style="margin-top:3px"><span class="tag '+s.cls+'">'+s.txt+'</span></div></td>'+
-        '<td class="num">'+fmtNum(it.saldoPelotas)+'</td>'+
+        '<td class="num">'+fmtNum(it.qtdRegistradaPelotas)+'</td>'+
         '<td class="num">'+fmtMoeda(it.valorUnitario)+'</td>'+
         '<td>'+esc(it.fornecedor)+'</td></tr>';
     });
@@ -1592,10 +1591,7 @@ var COLS_ITEM = [
   ["Fornecedor", function(i){ return i.fornecedor; }],
   ["CNPJ", function(i){ return i.cnpj; }],
   ["Valor unitário", function(i){ return String(i.valorUnitario).replace(".",","); }],
-  ["Qtd registrada Pelotas", function(i){ return i.qtdRegistradaPelotas; }],
-  ["Qtd empenhada Pelotas", function(i){ return i.qtdEmpenhadaPelotas; }],
-  ["Saldo Pelotas", function(i){ return i.saldoPelotas; }],
-  ["Saldo total da ata", function(i){ return i.saldoTotalAta; }]
+  ["Qtd registrada Pelotas (não é saldo)", function(i){ return i.qtdRegistradaPelotas; }]
 ];
 function celCsv(v){
   var s = (v === null || v === undefined) ? "" : String(v);
@@ -2051,7 +2047,7 @@ function radarRender(itens){
       '<td class="nowrap">'+esc(x.situacao)+'</td><td class="nowrap">'+esc(x.ata)+'</td>'+
       '<td class="num">'+esc(x.numItem)+'</td><td class="desc">'+esc(x.descricao)+'</td>'+
       '<td class="nowrap">'+esc(radarFmtVig_(x.vigenciaFim))+(x.vig?(' <small>('+esc(x.vig)+')</small>'):'')+'</td>'+
-      '<td class="num">'+esc(x.cota)+'</td><td class="num">'+esc(x.empenhado)+'</td><td class="num">'+esc(x.saldo)+'</td>'+
+      '<td class="num">'+esc(x.cota)+'</td><td class="num">'+esc(x.empenhado === '' ? '—' : x.empenhado)+'</td><td class="num">'+esc(x.saldo === '' ? '—' : x.saldo)+'</td>'+
       '<td>'+esc(x.area)+'</td></tr>';
     if(x.detalhe){
       h += '<tr class="radar-detalhe"><td colspan="11">⚠ '+esc(x.detalhe)+'</td></tr>';
