@@ -443,7 +443,7 @@ window.google = { script: { run: (function criarRun(ok, falha){
   <!-- ===== Busca ===== -->
   <section class="card">
     <h2 class="sec-title"><span data-ajuda="Aqui você procura os itens registrados nas atas do câmpus. Pode buscar pelo nome do item, pelo código CATMAT ou pelo número da ata. Nos resultados, &quot;vigência&quot; é o período em que a ata ainda vale — atas vencidas não podem mais ser usadas para novas compras. &quot;Qtd. registrada&quot; é a cota do câmpus Pelotas na ata. Não é o saldo: o que já foi empenhado não está descontado." data-ajuda-lado="dir">Buscar itens</span> <small>Consulte por descrição, código CATMAT ou número da ata</small></h2>
-    <div class="aviso"><strong>A quantidade mostrada não é o saldo.</strong> É a quantidade registrada para o Câmpus Pelotas: o que já foi empenhado não está descontado. Antes de comprar, confirme o saldo no <a href="https://contratos.comprasnet.gov.br" target="_blank" rel="noopener">Contratos.gov.br</a>.</div>
+    <div class="aviso"><strong>A quantidade mostrada não é o saldo.</strong> É a quantidade registrada para o Câmpus Pelotas: o que já foi empenhado não está descontado. Para ver o saldo, consulte o <a href="https://contratos.comprasnet.gov.br" target="_blank" rel="noopener">Contratos.gov.br</a> (exige login).</div>
 
     <div class="grid-busca">
       <div class="campo">
@@ -2038,19 +2038,19 @@ function radarFmtVig_(v){
 function radarBR_(d){ return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear(); }
 function radarRender(itens){
   if(!itens.length){ $("radTabela").innerHTML='<p class="estado">Nenhum pregão cadastrado ainda.</p>'; return; }
-  // Uma linha = 1 ITEM (cota/saldo próprios do item; nunca somar cota entre itens diferentes).
+  // Uma linha = 1 ITEM (cota própria do item; nunca somar cota entre itens diferentes).
   var h = '<div class="tabela-wrap"><table style="min-width:1080px"><thead><tr>'+
     '<th>UASG ger.</th><th>Pregão</th><th>Situação</th><th>Ata</th><th class="num">Item</th><th>Descrição</th><th>Vigência</th>'+
-    '<th class="num">Cota</th><th class="num">Empenh.</th><th class="num">Saldo</th><th>Área</th></tr></thead><tbody>';
+    '<th class="num">Cota</th><th>Área</th></tr></thead><tbody>';
   itens.forEach(function(x){
     h += '<tr class="item"><td class="nowrap">'+esc(x.uasgGer)+'</td><td class="nowrap">'+esc(x.pregao)+'</td>'+
       '<td class="nowrap">'+esc(x.situacao)+'</td><td class="nowrap">'+esc(x.ata)+'</td>'+
       '<td class="num">'+esc(x.numItem)+'</td><td class="desc">'+esc(x.descricao)+'</td>'+
       '<td class="nowrap">'+esc(radarFmtVig_(x.vigenciaFim))+(x.vig?(' <small>('+esc(x.vig)+')</small>'):'')+'</td>'+
-      '<td class="num">'+esc(x.cota)+'</td><td class="num">'+esc(x.empenhado === '' ? '—' : x.empenhado)+'</td><td class="num">'+esc(x.saldo === '' ? '—' : x.saldo)+'</td>'+
+      '<td class="num">'+esc(x.cota)+'</td>'+
       '<td>'+esc(x.area)+'</td></tr>';
     if(x.detalhe){
-      h += '<tr class="radar-detalhe"><td colspan="11">⚠ '+esc(x.detalhe)+'</td></tr>';
+      h += '<tr class="radar-detalhe"><td colspan="9">⚠ '+esc(x.detalhe)+'</td></tr>';
     }
   });
   $("radTabela").innerHTML = h + '</tbody></table></div>';
